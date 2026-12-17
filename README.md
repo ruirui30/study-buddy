@@ -1,0 +1,5 @@
+# Study Buddy
+
+A cosy study companion: a focus timer, a daily habit tracker and a reading log, set in a green countryside with Bao the panda and built-in lofi and classical-guitar music.
+
+Open `index.html` in a browser, or visit the GitHub Pages site. Data is saved in your own browser.
