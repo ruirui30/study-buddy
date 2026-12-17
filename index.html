@@ -198,6 +198,23 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
 <section class="view" id="v-room"><div class="wrap">
  <div class="panel rtop"><div><h2>Study room</h2><div id="rstat">Connecting…</div></div>
   <div class="places"><button id="pl-library" data-pl="library">📚 Library</button><button id="pl-cafe" data-pl="cafe">☕ Café</button></div></div>
+ <style>
+ .rtimer{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;margin:0 0 18px}
+ @media(max-width:960px){.rtimer{grid-template-columns:minmax(0,1fr)}}
+ #rtime{font-family:"Zen Maru Gothic";font-size:clamp(56px,8vw,76px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+ .rmode{font-weight:800;color:var(--matcha-d);font-family:"Zen Maru Gothic"}
+ .rt-c{display:grid;gap:10px}.rt-c .row{justify-content:flex-start}#rpresets button{font-size:14px}
+ .rt-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rt-s div{background:var(--leaf);border-radius:16px;padding:10px}
+ .rt-s b{display:block;font-family:"Zen Maru Gothic";font-size:28px;font-weight:900;color:var(--matcha-d);line-height:1}.rt-s span{font-size:13px;color:var(--soft);font-weight:600}
+ #rpeople .fm{margin-left:auto;font-family:"Zen Maru Gothic";font-weight:900;color:var(--matcha-d);white-space:nowrap}
+ </style>
+ <div class="panel rtimer">
+  <div><div id="rmode" class="rmode">Focus</div><div id="rtime">25:00</div><div class="bar"><i id="rprog"></i></div></div>
+  <div class="rt-c"><div class="row"><button class="pri" id="rgo">Start</button><button id="rreset">Reset</button><button id="rskip">Skip to break</button></div>
+   <div class="row presets" id="rpresets"></div>
+   <input id="rtask" placeholder="What are you focusing on?" aria-label="What are you focusing on?"></div>
+  <div class="rt-s"><div><b id="rToday">0</b><span>min focused today</span></div><div><b id="rSess">0</b><span>sessions today</span></div><div><b id="rIn">0m</b><span>in the room</span></div></div>
+ </div>
  <div class="scenewrap"><svg id="rs" viewBox="0 0 1000 620" role="img" aria-label="Study room: everyone's characters sitting at the tables">
   <defs>
    <linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
@@ -246,7 +263,8 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
    <path d="M646 470l5-34h26l5 34z" fill="#c9774f"/><ellipse cx="654" cy="410" rx="9" ry="26" fill="#7fae55" transform="rotate(-20 654 410)"/><ellipse cx="674" cy="408" rx="9" ry="28" fill="#5e9440" transform="rotate(18 674 408)"/></g>
   <g id="rlayer"></g><g id="rfx" pointer-events="none"></g>
  </svg></div>
- <p class="muted" style="text-shadow:0 1px 0 var(--panel)">Tap an empty chair to sit there.</p>
+ <p class="muted" style="display:inline-block;background:var(--panel);border-radius:999px;padding:4px 14px;margin:10px 0 14px">Tap an empty chair to sit there.</p>
+
  <div class="rgrid">
   <div class="panel"><h2 style="margin-top:0">Your character</h2>
    <label class="f" for="rn">Name</label><input id="rn" maxlength="24">
@@ -258,7 +276,7 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
    <form id="rchat"><input id="rmsg" maxlength="140" placeholder="Say hi or share your goal…" autocomplete="off"><button class="pri">Send</button></form>
    <div class="reacts" id="rreact"></div>
    <p class="muted">Only people here right now see the chat. It isn't saved.</p></div>
-  <div class="panel"><h2 style="margin-top:0">Here now</h2><ul id="rpeople"></ul></div>
+  <div class="panel"><h2 style="margin-top:0">Here now · focus today</h2><ul id="rpeople"></ul></div>
  </div>
 </div></section>
 
@@ -444,15 +462,16 @@ const PRE=[[25,5],[50,10],[90,15]];
 let cfg={f:25,b:5};try{cfg=JSON.parse(localStorage.getItem('fhr-cfg'))||cfg}catch(e){}
 let mode='focus',left=cfg.f*60,end=0,tick=null;
 const total=()=>(mode==='focus'?cfg.f:cfg.b)*60;
-function drawPresets(){$('presets').innerHTML=PRE.map(([f,b])=>`<button data-f="${f}" data-b="${b}" class="${cfg.f===f&&cfg.b===b?'sel':''}">${f} / ${b}</button>`).join('')}
+function drawPresets(){$('rpresets').innerHTML=$('presets').innerHTML=PRE.map(([f,b])=>`<button data-f="${f}" data-b="${b}" class="${cfg.f===f&&cfg.b===b?'sel':''}">${f} / ${b}</button>`).join('')}
 function drawClock(){const s=Math.max(0,Math.round(left));$('time').textContent=`${pad(Math.floor(s/60))}:${pad(s%60)}`;
   $('rfg').style.strokeDashoffset=553*(s/total());$('rfg').style.stroke=mode==='focus'?'':'var(--peach)';$('mode').textContent=mode==='focus'?'Focus':'Break';
   $('go').textContent=tick?'Pause':(left<total()?'Resume':'Start');$('skip').textContent=mode==='focus'?'Skip to break':'Skip to focus';
+  $('rtime').textContent=$('time').textContent;$('rmode').textContent=$('mode').textContent;$('rprog').style.width=(100*(1-s/total()))+'%';$('rprog').style.background=mode==='focus'?'':'var(--peach)';$('rgo').textContent=$('go').textContent;$('rskip').textContent=$('skip').textContent;
   syncRoom();document.title=tick?`${$('time').textContent} · ${mode==='focus'?'Focus':'Break'}`:'Focus, habits and reading'}
 function chime(){try{const ac=initAudio();[76,79,84].forEach((m,i)=>{const t=ac.currentTime+i*.22,o=ac.createOscillator(),g=env(t,.18,.01,1.2);o.frequency.value=mf(m);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.4)})}catch(e){}}
 function stop(){clearInterval(tick);tick=null}
 function finish(){stop();chime();
-  if(mode==='focus'){put({kind:'session',id:uid(),mins:cfg.f,label:$('task').value.trim(),date:today(),ts:Date.now()});mode='break';setMood('sleep');cheer(`Yay! ${cfg.f} minutes done 🎉 Break time — I'm napping.`)}
+  if(mode==='focus'){put({kind:'session',id:uid(),mins:cfg.f,label:$('task').value.trim(),date:today(),ts:Date.now()});mode='break';setMood('sleep');try{feedAdd('',`🎉 You finished ${cfg.f} minutes of focus`,'sys')}catch(e){}cheer(`Yay! ${cfg.f} minutes done 🎉 Break time — I'm napping.`)}
   else{mode='focus';setMood('');say("Break's over! Ready for another round?")}
   left=total();drawClock()}
 $('go').onclick=()=>{try{initAudio().resume()}catch(e){}
@@ -463,13 +482,13 @@ $('go').onclick=()=>{try{initAudio().resume()}catch(e){}
 $('reset').onclick=()=>{stop();left=total();setMood('');drawClock()};
 $('skip').onclick=()=>{stop();mode=mode==='focus'?'break':'focus';left=total();setMood('');drawClock()};
 function setCfg(f,b){cfg={f,b};try{localStorage.setItem('fhr-cfg',JSON.stringify(cfg))}catch(e){}stop();left=total();setMood('');drawPresets();drawClock()}
-$('presets').onclick=e=>{const b=e.target.closest('button');if(b)setCfg(+b.dataset.f,+b.dataset.b)};
+$('rpresets').onclick=$('presets').onclick=e=>{const b=e.target.closest('button');if(b)setCfg(+b.dataset.f,+b.dataset.b)};
 $('setc').onclick=()=>{const f=+$('cf').value,b=+$('cb').value;if(f>0)setCfg(Math.min(f,180),b>0?Math.min(b,60):cfg.b)};
 $('slog').onclick=e=>{const b=e.target.closest('[data-del]');if(b)del(b.dataset.del)};
 
 function renderFocus(){const ss=list('session'),t=today(),ds=daysBack(7);
   const tod=ss.filter(s=>s.date===t).sort((a,b)=>b.ts-a.ts);
-  $('fToday').textContent=tod.reduce((a,s)=>a+s.mins,0);$('fSess').textContent=tod.length;
+  $('rToday').textContent=$('fToday').textContent=tod.reduce((a,s)=>a+s.mins,0);$('rSess').textContent=$('fSess').textContent=tod.length;
   const per=ds.map(d=>ss.filter(s=>s.date===dk(d)).reduce((a,s)=>a+s.mins,0));
   $('fWeek').textContent=(per.reduce((a,b)=>a+b,0)/60).toFixed(1);
   const mx=Math.max(60,...per);
@@ -549,10 +568,10 @@ if(!prof.n){const A=['Sleepy','Cozy','Busy','Happy','Quiet','Brave','Sunny'];pro
 if(prof.seat<0)prof.seat=Math.floor(Math.random()*SEATS.length);
 const saveProf=()=>{try{localStorage.setItem('fhr-prof',JSON.stringify(prof))}catch(e){}};saveProf();
 const clean=p=>({n:String(p.n||'Someone').slice(0,24),a:ANIM[p.a]?p.a:'panda',c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:COLS[0],pl:p.pl==='cafe'?'cafe':'library',
-  seat:Number.isInteger(p.seat)&&p.seat>=0&&p.seat<SEATS.length?p.seat:-1,st:STS[p.st]?p.st:'idle',task:String(p.task||'').slice(0,60),end:+p.end||0,
+  seat:Number.isInteger(p.seat)&&p.seat>=0&&p.seat<SEATS.length?p.seat:-1,st:STS[p.st]?p.st:'idle',task:String(p.task||'').slice(0,60),end:+p.end||0,fm:Math.max(0,Math.min(1440,Math.round(+p.fm||0))),since:+p.since||0,
   msg:p.msg&&typeof p.msg.t==='string'?{t:p.msg.t.slice(0,140),at:+p.msg.at||0}:null,react:p.react&&RX.includes(p.react.e)?{e:p.react.e,at:+p.react.at||0}:null});
 function myState(){const auto=tick?(mode==='focus'?'focus':'break'):null;
-  return {n:(prof.n||'Someone').slice(0,24),a:prof.a,c:prof.c,pl:prof.place,seat:prof.seat,st:auto||prof.st,task:$('task').value.trim().slice(0,60),end:tick?end:0}}
+  return {n:(prof.n||'Someone').slice(0,24),a:prof.a,c:prof.c,pl:prof.place,seat:prof.seat,st:auto||prof.st,task:$('task').value.trim().slice(0,60),end:tick?end:0,fm:list('session').filter(x=>x.date===today()).reduce((a,x)=>a+x.mins,0),since:ROOM.t0}}
 function statText(c){let s=STS[c.st];if(c.end>Date.now()&&(c.st==='focus'||c.st==='break'))s+=' · '+Math.ceil((c.end-Date.now())/60000)+'m left';return s}
 function animal(a,col,st){const A=ANIM[a],h=A.h;let s=`<path d="M-34 0Q-34-46 0-46Q34-46 34 0Z" fill="${col}"/><path d="M-12-44Q0-36 12-44" stroke="rgba(255,255,255,.5)" stroke-width="3" fill="none"/>`;
   if(a==='panda')s+=`<circle cx="-22" cy="-94" r="10" fill="#222"/><circle cx="22" cy="-94" r="10" fill="#222"/>`;
@@ -597,7 +616,7 @@ function renderRoom(){const pl=prof.place;$('g-lib').style.display=pl==='library
       if(p)o+=`<g ${tr} pointer-events="none">${animal(p.c.a,p.c.c,p.c.st)}</g>`});
     r.cx.forEach(cx=>o+=tableSvg(pl,cx,r.y,r.s));
     SEATS.forEach((S,i)=>{if(S.row===ri&&bySeat[i])o+=`<g transform="translate(${S.x} ${S.y}) scale(${S.s})" pointer-events="none">${prop(bySeat[i].c)}</g>`})});
-  here.forEach(p=>{const S=SEATS[p.seat],top=p.c.a==='bunny'?-140:-112,t1=p.c.n+(p.me?' (you)':''),t2=statText(p.c),w=Math.max(t1.length*8.6,t2.length*7.2)+24;
+  here.forEach(p=>{const S=SEATS[p.seat],top=(p.c.a==='bunny'?-140:-112)-(p.seat%2&&bySeat[p.seat-1]?46:0),t1=p.c.n+(p.me?' (you)':''),t2=statText(p.c),w=Math.max(t1.length*8.6,t2.length*7.2)+24;
     o+=`<g transform="translate(${S.x} ${S.y+top*S.s}) scale(${S.s})" pointer-events="none" class="${p.me?'me':''}"><rect x="${-w/2}" y="-42" width="${w}" height="40" rx="13" class="pill${p.me?' me':''}"/><text class="lbl" y="-24">${esc(t1)}</text><text class="lbl2" y="-9">${esc(t2)}</text>`;
     if(p.c.msg&&(ROOM.bub[p.id]||0)>now){const L=wrapText(p.c.msg.t,24),bw=Math.max(...L.map(l=>l.length))*7.4+24,bh=L.length*17+14;
       o+=`<rect x="${-bw/2}" y="${-50-bh}" width="${bw}" height="${bh}" rx="12" fill="#fffef6" stroke="#cfe0b8"/><path d="M-6 ${-51}l6 7 6-7z" fill="#fffef6"/>${L.map((l,k)=>`<text class="btext" text-anchor="middle" y="${-50-bh+20+k*17}">${esc(l)}</text>`).join('')}`}
@@ -605,7 +624,8 @@ function renderRoom(){const pl=prof.place;$('g-lib').style.display=pl==='library
   $('rlayer').innerHTML=o;
   const st=!ROOM.api?'Solo mode: the online room isn\'t connected in this version yet.':!ROOM.conn?'Connecting to the room…':`${here.length} ${here.length===1?'person':'people'} in the ${pl==='cafe'?'café':'library'} · ${all.length} online`;
   $('rstat').textContent=st;
-  $('rpeople').innerHTML=all.map(p=>`<li><span class="em">${ANIM[p.c.a].em}</span><span><b>${esc(p.c.n)}${p.me?' (you)':''}</b><small>${esc(statText(p.c))}${p.c.task?' · '+esc(p.c.task):''} · ${p.c.pl==='cafe'?'Café':'Library'}${p.guest?' · guest':''}</small></span></li>`).join('')}
+  const ago=t=>{const m=t?Math.max(0,Math.floor((now-t)/60000)):0;return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};$('rIn').textContent=ago(ROOM.t0);
+  const MED=['🥇','🥈','🥉'];$('rpeople').innerHTML=[...all].sort((a,b)=>b.c.fm-a.c.fm).map((p,i)=>`<li><span class="em">${ANIM[p.c.a].em}</span><span><b>${p.c.fm&&i<3?MED[i]+' ':''}${esc(p.c.n)}${p.me?' (you)':''}</b><small>${esc(statText(p.c))}${p.c.task?' · '+esc(p.c.task):''} · ${p.c.pl==='cafe'?'Café':'Library'} · here ${ago(p.c.since)}${p.guest?' · guest':''}</small></span><span class="fm">${p.c.fm} min</span></li>`).join('')}
 function feedAdd(n,t,cls){ROOM.feed.push({n,t,cls});if(ROOM.feed.length>80)ROOM.feed.shift();
   const f=$('rfeed');f.innerHTML=ROOM.feed.map(x=>x.cls==='sys'?`<li class="sys">${esc(x.t)}</li>`:`<li><b>${esc(x.n)}:</b> ${esc(x.t)}</li>`).join('');f.scrollTop=f.scrollHeight}
 function fx(id,e){const {here}=roomPeople(),p=here.find(q=>q.id===id);if(!p)return;const S=SEATS[p.seat],t=document.createElementNS('http://www.w3.org/2000/svg','text');
@@ -638,6 +658,8 @@ $('rreact').onclick=e=>{const b=e.target.closest('button');if(!b)return;ROOM.api
   $('books').innerHTML=b;
   let l='<path d="M0 30Q250 80 500 30T1000 30" stroke="#5a4636" fill="none" stroke-width="2"/>';for(let x=40;x<1000;x+=70){const t=(x%500)/500,y=30+100*t*(1-t)*(x<500?1:-1);l+=`<circle cx="${x}" cy="${y+6}" r="14" fill="url(#glow)"/><circle cx="${x}" cy="${y+6}" r="5" fill="#ffd98a"/>`}$('lights').innerHTML=l}
 drawControls();
+$('rgo').onclick=()=>$('go').click();$('rreset').onclick=()=>$('reset').click();$('rskip').onclick=()=>$('skip').click();
+$('rtask').value=$('task').value;$('rtask').oninput=()=>{$('task').value=$('rtask').value};$('task').addEventListener('input',()=>{$('rtask').value=$('task').value});$('rtask').onchange=()=>syncRoom();
 (async()=>{try{const r=await window.claude?.use?.('room');if(!r){renderRoom();return}ROOM.api=r;
   r.onConnection(c=>{ROOM.conn=c;if(c)syncRoom(true);else renderRoom()},()=>{ROOM.api=null;renderRoom()});
   r.onPeers(ch=>{ROOM.peers=ch.peers;observe(ch);const before=prof.seat;fixSeat();if(prof.seat!==before)syncRoom(true);else renderRoom()},()=>{});
@@ -649,6 +671,6 @@ drawPresets();drawClock();render();
 let day=today();setInterval(()=>{if(today()!==day){day=today();render()}},60000);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#task,#cf,#cb,#hnew,#bt,#ba,#bp,#bs,#rmsg').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#task,#rtask,#cf,#cb,#hnew,#bt,#ba,#bp,#bs,#rmsg').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
