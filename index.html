@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Focus, habits and reading</title>
-<meta name="claude:search" content="A cosy study companion app with a focus timer, a daily habit tracker and a reading log, set in a dreamy Chinese-style spring garden with a giant blossom tree, misty hills and falling petals. Sora, a chibi study buddy in hanfu, reacts as you study, reads along during focus and naps on breaks, and a built-in radio plays generated lofi beats or your own Spotify playlist. Jade green, blossom pink and cream glass panels with dreamy painterly colours. Also known as a pomodoro timer, habit tracker, book log or study buddy.">
+<meta name="claude:search" content="A cosy study companion app with a focus timer, a daily habit tracker and a reading log, set in a dreamy Chinese-style spring garden with a giant blossom tree, misty hills and falling petals. Sora, a chibi study buddy in hanfu, reacts as you study, reads along during focus and naps on breaks, and a built-in radio plays generated guzheng, bamboo flute and tea-house music, lofi beats or your own Spotify playlist. The study room has a traditional library, tea house and reading room. Jade green, blossom pink and cream glass panels with dreamy painterly colours. Also known as a pomodoro timer, habit tracker, book log or study buddy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -190,7 +190,7 @@ table{border-collapse:collapse;width:100%}.scroll{overflow-x:auto}
 .rtop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
 .rtop h2{margin:0;font-size:26px}
 #rstat{color:var(--soft);font-weight:700;font-size:14px}
-.places{display:flex;gap:6px}.places button.sel{background:var(--grad);color:#fff}
+.places{display:flex;gap:6px;flex-wrap:wrap}.places button{white-space:nowrap}.places button.sel{background:var(--grad);color:#fff}
 .scenewrap{overflow-x:auto;border-radius:24px;box-shadow:0 10px 30px rgba(40,60,30,.2)}
 #rs{display:block;width:100%;min-width:720px;user-select:none;color:var(--ink)}
 #rs .seat{cursor:pointer}#rs .seat.free:hover .chair,#rs .seat.free:focus-visible .chair{filter:brightness(1.3)}
@@ -214,11 +214,11 @@ table{border-collapse:collapse;width:100%}.scroll{overflow-x:auto}
 .reacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.reacts button{font-size:20px;padding:0 12px}
 #rpeople{list-style:none;margin:0;padding:0}#rpeople li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
 #rpeople .em{display:flex;flex:none}#rpeople small{display:block;color:var(--soft)}
-body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio .tracks,body.inroom #radio label.a{display:none}body.inroom #radio .row{margin-top:8px}
+body.inroom #buddy{display:none}body.inroom #radio label.a{display:none}
 </style>
 <section class="view" id="v-room"><div class="wrap">
  <div class="panel rtop"><div><h2>Study room</h2><div id="rstat">Connecting…</div></div>
-  <div class="places"><button id="pl-library" data-pl="library">📚 Library</button><button id="pl-cafe" data-pl="cafe">☕ Café</button></div></div>
+  <div class="places"><button id="pl-library" data-pl="library">📚 Library</button><button id="pl-cafe" data-pl="cafe">🍵 Café</button><button id="pl-read" data-pl="read">📜 Reading<span class="lg"> room</span></button></div></div>
  <style>
  .rtimer{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;margin:0 0 18px}
  @media(max-width:960px){.rtimer{grid-template-columns:minmax(0,1fr)}}
@@ -236,55 +236,37 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
    <input id="rtask" placeholder="What are you focusing on?" aria-label="What are you focusing on?"></div>
   <div class="rt-s"><div><b id="rToday">0</b><span>min focused today</span></div><div><b id="rSess">0</b><span>sessions today</span></div><div><b id="rIn">0m</b><span>in the room</span></div></div>
  </div>
+<style>
+.rwall{fill:light-dark(#f1e6cf,#2b2622)}.rbeam{fill:light-dark(#4a2a20,#1d1411)}.rpil{fill:light-dark(#a8382c,#6a241c)}.rfloor{fill:light-dark(#8a5a3a,#3a281c)}.rplank{fill:light-dark(#76482c,#2f2016)}
+.rmat{fill:light-dark(#dcc794,#4a4230)}.rmat2{fill:light-dark(#d4c69c,#44402e)}.rmatl{stroke:light-dark(#c2ab74,#3a3425);fill:none}
+.rosew{fill:light-dark(#5a2a1c,#3a1c14)}.rosew2{fill:light-dark(#3e1c12,#28120c)}.rosew3{fill:light-dark(#6e3a26,#43231a)}.lacq{fill:light-dark(#9a2c22,#6a1e18)}.lacq2{fill:light-dark(#6e1c16,#4a1410)}
+.lat{stroke:light-dark(#5a2a1c,#3a1c14);fill:none}.paper2{fill:light-dark(#fbf5e6,#d9cfb6)}.blind{fill:light-dark(#d8c08a,#6a5a3a)}.blindl{stroke:light-dark(#b89a5a,#4a3e28)}
+.ink1{fill:light-dark(#8fa8a0,#3f5a5a)}.ink2{fill:light-dark(#6d8a82,#2f4646)}.br2{fill:none;stroke:#4a2a20;stroke-width:4;stroke-linecap:round}.sunr{fill:#e0705a;opacity:.85}
+.cal{font:700 40px "Shippori Mincho B1",serif;fill:#2b2230;text-anchor:middle}.plq{font:800 24px "Shippori Mincho B1",serif;fill:#e8c26a;text-anchor:middle}.jar{font:700 12px serif;fill:#2b2230;text-anchor:middle}
+.pot{stroke:rgba(0,0,0,.25);stroke-width:1.5}.bamboo{fill:#6fa86a}.bamboo-bg{fill:light-dark(#e6f2dc,#2a3a2a)}.bleaf{fill:#5e9440}.pine{fill:#3f6f4a}
+.mchair{fill:none;stroke:light-dark(#4a2216,#2e140c)}.cush{fill:light-dark(#b8463a,#7a2a22)}.cush2{fill:light-dark(#3d5a8a,#2a3e60)}.cushl{stroke:#e8c26a;fill:none}
+.lan{animation:lan 4s ease-in-out infinite alternate}@keyframes lan{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.steam path,.smoke path{fill:none;stroke:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.6));stroke-width:2.4;stroke-linecap:round;animation:steam 3s ease-in-out infinite;transform-box:fill-box}
+.smoke path{stroke:light-dark(rgba(120,120,120,.55),rgba(220,220,220,.4));animation-duration:5s}.steam path:nth-child(2),.smoke path:nth-child(2){animation-delay:1.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}35%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.flame{fill:#ffb347;transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.85,1.15)}}
+.brush{transform-box:fill-box;transform-origin:50% 100%;animation:brush 1.4s ease-in-out infinite alternate}@keyframes brush{0%{transform:translate(-9px,0) rotate(-10deg)}50%{transform:translate(0,-2px) rotate(0)}100%{transform:translate(9px,1px) rotate(8deg)}}
+.ink{stroke-dasharray:44;animation:ink 2.8s linear infinite}@keyframes ink{0%{stroke-dashoffset:44}70%,100%{stroke-dashoffset:0}}
+.page{transform-box:fill-box;transform-origin:0% 50%;animation:flip 4.5s ease-in-out infinite}@keyframes flip{0%,55%{transform:scaleX(1)}80%,100%{transform:scaleX(-1)}}
+</style>
  <div class="scenewrap"><svg id="rs" viewBox="0 0 1000 620" role="img" aria-label="Study room: everyone's characters sitting at the tables">
   <defs>
    <linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
-   <clipPath id="wclip"><path d="M372 312V160a128 128 0 0 1 256 0v152z"/></clipPath>
+   
    <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
    <pattern id="tiles" width="40" height="35" patternUnits="userSpaceOnUse"><rect width="40" height="35" class="tile"/><path d="M0 0H40M0 0V35" class="tl" stroke-width="3"/></pattern>
   </defs>
-  <g id="g-lib">
-   <rect width="1000" height="620" class="wall"/>
-   <rect y="470" width="1000" height="150" class="floor"/>
-   <g class="wood2" opacity=".35"><rect y="520" width="1000" height="3"/><rect y="575" width="1000" height="3"/></g>
-   <rect x="18" y="26" width="296" height="446" rx="6" class="wood2"/><rect x="686" y="26" width="296" height="446" rx="6" class="wood2"/>
-   <g id="books"></g>
-   
-  </g>
-  <g id="g-cafe">
-   <rect width="1000" height="620" class="cwall"/>
-   <rect y="330" width="1000" height="140" fill="url(#tiles)"/>
-   <rect y="470" width="1000" height="150" class="cfloor"/>
-   <rect x="40" y="60" width="250" height="170" rx="8" fill="#2f3b2f" stroke="#9a6a43" stroke-width="8"/>
-   <g font-family="Zen Maru Gothic,sans-serif" fill="#f4f1e6" font-weight="700"><text x="165" y="100" text-anchor="middle" font-size="22">Today's menu</text>
-    <text x="64" y="140" font-size="17">Matcha latte</text><text x="268" y="140" text-anchor="end" font-size="17">90</text>
-    <text x="64" y="170" font-size="17">Hojicha milk tea</text><text x="268" y="170" text-anchor="end" font-size="17">80</text>
-    <text x="64" y="200" font-size="17">Honey toast</text><text x="268" y="200" text-anchor="end" font-size="17">110</text></g>
-   <rect x="20" y="300" width="300" height="170" class="wood"/><rect x="10" y="290" width="320" height="16" rx="4" class="wood2"/>
-   <rect x="50" y="232" width="90" height="58" rx="8" fill="#c7cdd0"/><rect x="62" y="244" width="66" height="14" rx="3" fill="#8d979c"/><rect x="85" y="262" width="20" height="18" fill="#555"/>
-   <rect x="170" y="270" width="18" height="20" rx="3" fill="#fff"/><rect x="196" y="270" width="18" height="20" rx="3" fill="#fff"/>
-   <rect x="240" y="252" width="40" height="38" rx="8" fill="#e9f3f7" opacity=".85"/><circle cx="252" cy="276" r="6" fill="#b5835a"/><circle cx="267" cy="270" r="6" fill="#b5835a"/><circle cx="262" cy="282" r="6" fill="#c99566"/>
-   <rect x="700" y="170" width="260" height="12" class="wood2"/><rect x="700" y="270" width="260" height="12" class="wood2"/>
-   <rect x="720" y="134" width="30" height="36" rx="6" fill="#e9f3f7" opacity=".85"/><rect x="760" y="144" width="26" height="26" rx="6" fill="#f0c987"/><path d="M820 170l4-26h24l4 26z" fill="#c9774f"/><ellipse cx="836" cy="136" rx="16" ry="12" fill="#5e9440"/><rect x="880" y="130" width="34" height="40" rx="6" fill="#e9f3f7" opacity=".85"/>
-   <rect x="730" y="232" width="34" height="38" rx="4" fill="#6f9b45"/><rect x="770" y="240" width="30" height="30" rx="4" fill="#e9a23b"/><path d="M840 270l4-22h22l4 22z" fill="#c9774f"/><ellipse cx="855" cy="240" rx="14" ry="12" fill="#7fae55"/>
-   <g id="lights"></g>
-   <line x1="930" y1="0" x2="930" y2="80" stroke="#5a4636" stroke-width="2"/><path d="M914 80h32l-4 22h-24z" fill="#c9774f"/><ellipse cx="920" cy="112" rx="6" ry="16" fill="#5e9440"/><ellipse cx="934" cy="118" rx="6" ry="20" fill="#7fae55"/><ellipse cx="946" cy="108" rx="5" ry="14" fill="#5e9440"/>
-  </g>
-  <g id="win">
-   <path d="M360 324V160a140 140 0 0 1 280 0v164z" class="frame"/>
-   <g clip-path="url(#wclip)"><rect x="360" y="20" width="280" height="300" fill="url(#wsky)"/>
-    <path class="cl" d="M400 120c0-20 30-28 44-14 10-20 50-18 54 4 20-4 34 10 28 24h-112c-16 0-18-12-14-14z"/>
-    <path class="h1" d="M360 250c60-30 120-34 180-14s80-10 100-8v100H360z"/><path class="h2" d="M360 280c80-20 160-20 280 0v40H360z"/>
-    <rect class="tk" x="574" y="240" width="12" height="50"/><circle class="tr" cx="580" cy="225" r="38"/><circle class="tr2" cx="568" cy="212" r="20"/>
-    <path class="fd" d="M360 300c100-10 200-10 280 0v20H360z"/></g>
-   <rect x="496" y="24" width="8" height="292" class="frame"/><rect x="372" y="215" width="256" height="8" class="frame"/>
-   <rect x="348" y="318" width="304" height="16" rx="4" class="frame"/>
-  </g>
-  <g id="pots"><path d="M318 470l5-34h26l5 34z" fill="#c9774f"/><ellipse cx="326" cy="410" rx="9" ry="26" fill="#5e9440" transform="rotate(-20 326 410)"/><ellipse cx="346" cy="408" rx="9" ry="28" fill="#7fae55" transform="rotate(18 346 408)"/>
-   <path d="M646 470l5-34h26l5 34z" fill="#c9774f"/><ellipse cx="654" cy="410" rx="9" ry="26" fill="#7fae55" transform="rotate(-20 654 410)"/><ellipse cx="674" cy="408" rx="9" ry="28" fill="#5e9440" transform="rotate(18 674 408)"/></g>
+  <g id="g-lib"><rect width="1000" height="620" class="rwall"/><rect width="1000" height="28" class="rbeam"/><rect y="28" width="1000" height="7" class="rpil"/><rect width="20" height="470" class="rpil"/><rect x="980" width="20" height="470" class="rpil"/><rect y="410" width="1000" height="210" class="rfloor"/><g class="rplank"><rect y="450" width="1000" height="3"/><rect y="500" width="1000" height="3"/><rect y="560" width="1000" height="3"/></g><rect x="26" y="42" width="290" height="370" rx="4" class="rosew"/><rect x="684" y="42" width="290" height="370" rx="4" class="rosew"/><rect x="34" y="50" width="274" height="354" class="rosew3"/><rect x="692" y="50" width="274" height="354" class="rosew3"/><g id="books"></g><clipPath id="mc1"><circle cx="500" cy="200" r="135"/></clipPath><g clip-path="url(#mc1)"><rect x="365" y="65" width="270" height="270" fill="url(#wsky)"/><path d="M365 289.25L425.75 221.75L466.25 262.25L513.5 188.0L567.5 255.5L635 215V350H365Z" class="ink1"/><path d="M365 316.25Q459.5 269.0 527.0 296.0T635 289.25V350H365Z" class="ink2"/><path d="M560 70Q600 110 640 120" class="br2"/><g transform="translate(575 90) scale(1.3)" class="bl"><ellipse cy="-4" rx="3" ry="4.4"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(72)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(144)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(216)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(288)"/><circle r="1.8" class="bc"/></g><g transform="translate(597 76) scale(1.3)" class="bl"><ellipse cy="-4" rx="3" ry="4.4"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(72)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(144)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(216)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(288)"/><circle r="1.8" class="bc"/></g><g transform="translate(615 96) scale(1.3)" class="bl"><ellipse cy="-4" rx="3" ry="4.4"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(72)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(144)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(216)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(288)"/><circle r="1.8" class="bc"/></g><g transform="translate(557 106) scale(1.3)" class="bl"><ellipse cy="-4" rx="3" ry="4.4"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(72)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(144)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(216)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(288)"/><circle r="1.8" class="bc"/></g><g transform="translate(635 84) scale(1.3)" class="bl"><ellipse cy="-4" rx="3" ry="4.4"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(72)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(144)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(216)"/><ellipse cy="-4" rx="3" ry="4.4" transform="rotate(288)"/><circle r="1.8" class="bc"/></g></g><circle cx="500" cy="200" r="142" fill="none" class="lat" stroke-width="16"/><circle cx="500" cy="200" r="151" fill="none" class="rpil" stroke="currentColor" stroke-width="3" opacity=".0"/><g class="lan" style="transform-origin:352px 35px"><line x1="352" y1="35" x2="352" y2="49" class="lat" stroke-width="2"/><circle cx="352" cy="69" r="30" fill="url(#glow)"/><rect x="342" y="47" width="20" height="5" fill="#c9a24a"/><ellipse cx="352" cy="69" rx="19" ry="18" fill="#c8372d"/><path d="M343 53q-5 16 0 32M361 53q5 16 0 32M352 51v36" stroke="#9a2a22" stroke-width="1.5" fill="none"/><rect x="342" y="85" width="20" height="5" fill="#c9a24a"/><path d="M352 90v16" stroke="#c9a24a" stroke-width="2.5"/></g><g class="lan" style="transform-origin:648px 35px"><line x1="648" y1="35" x2="648" y2="49" class="lat" stroke-width="2"/><circle cx="648" cy="69" r="30" fill="url(#glow)"/><rect x="638" y="47" width="20" height="5" fill="#c9a24a"/><ellipse cx="648" cy="69" rx="19" ry="18" fill="#c8372d"/><path d="M639 53q-5 16 0 32M657 53q5 16 0 32M648 51v36" stroke="#9a2a22" stroke-width="1.5" fill="none"/><rect x="638" y="85" width="20" height="5" fill="#c9a24a"/><path d="M648 90v16" stroke="#c9a24a" stroke-width="2.5"/></g></g>
+  <g id="g-cafe"><rect width="1000" height="620" class="rwall"/><rect width="1000" height="28" class="rbeam"/><rect y="28" width="1000" height="7" class="rpil"/><rect width="20" height="470" class="rpil"/><rect x="980" width="20" height="470" class="rpil"/><rect y="410" width="1000" height="210" class="rmat"/><g class="rmatl" stroke-width="2"><path d="M0 470H1000M0 540H1000M250 410V620M500 410V620M750 410V620"/></g><g transform="translate(40 70)"><rect width="250" height="200" class="lat" fill="none" stroke-width="10"/><clipPath id="cw"><rect width="250" height="200"/></clipPath><g clip-path="url(#cw)"><rect width="250" height="200" fill="url(#wsky)"/><path d="M0 178.75L56.25 116.25L93.75 153.75L137.5 85.0L187.5 147.5L250 110V235H0Z" class="ink1"/><path d="M0 203.75Q87.5 160.0 150.0 185.0T250 178.75V235H0Z" class="ink2"/></g><rect width="250" height="70" class="blind"/><g class="blindl" stroke-width="1.5"><path d="M0 10H250M0 22H250M0 34H250M0 46H250M0 58H250"/></g><rect y="66" width="250" height="8" rx="4" class="rosew"/><path d="M125 0V200M0 100H250" class="lat" stroke-width="5"/></g><g transform="translate(380 128)"><rect width="240" height="70" rx="4" class="lacq2"/><rect x="6" y="6" width="228" height="58" fill="none" stroke="#d6b25e" stroke-width="2"/><text x="120" y="45" class="plq">茶館 · Tea house</text></g><g id="tshelf"><rect x="700" y="150" width="260" height="10" class="rosew"/><rect x="700" y="250" width="260" height="10" class="rosew"/><rect x="700" y="350" width="260" height="10" class="rosew"/><g transform="translate(730 150)"><ellipse cx="0" cy="-14" rx="16" ry="13" fill="#9fc4b6" class="pot"/><path d="M14-16q12-2 12-12" stroke="#9fc4b6" stroke-width="4" fill="none"/><path d="M-14-20q-10 0-8 10" stroke="#9fc4b6" stroke-width="3" fill="none"/><ellipse cy="-27" rx="8" ry="3" fill="#9fc4b6"/><circle cy="-31" r="3" fill="#9fc4b6"/></g><g transform="translate(800 150)"><ellipse cx="0" cy="-14" rx="16" ry="13" fill="#c8645a" class="pot"/><path d="M14-16q12-2 12-12" stroke="#c8645a" stroke-width="4" fill="none"/><path d="M-14-20q-10 0-8 10" stroke="#c8645a" stroke-width="3" fill="none"/><ellipse cy="-27" rx="8" ry="3" fill="#c8645a"/><circle cy="-31" r="3" fill="#c8645a"/></g><g transform="translate(880 150)"><ellipse cx="0" cy="-14" rx="16" ry="13" fill="#e8e1cf" class="pot"/><path d="M14-16q12-2 12-12" stroke="#e8e1cf" stroke-width="4" fill="none"/><path d="M-14-20q-10 0-8 10" stroke="#e8e1cf" stroke-width="3" fill="none"/><ellipse cy="-27" rx="8" ry="3" fill="#e8e1cf"/><circle cy="-31" r="3" fill="#e8e1cf"/></g><g transform="translate(730 250)"><rect x="-14" y="-44" width="28" height="44" rx="8" fill="#3d6a8a" class="pot"/><rect x="-10" y="-50" width="20" height="8" rx="3" fill="#6e4a30"/><rect x="-8" y="-30" width="16" height="16" fill="#fbf4e6"/><text y="-18" class="jar">龍</text></g><g transform="translate(790 250)"><rect x="-14" y="-44" width="28" height="44" rx="8" fill="#8a2a22" class="pot"/><rect x="-10" y="-50" width="20" height="8" rx="3" fill="#6e4a30"/><rect x="-8" y="-30" width="16" height="16" fill="#fbf4e6"/><text y="-18" class="jar">烏</text></g><g transform="translate(850 250)"><rect x="-14" y="-44" width="28" height="44" rx="8" fill="#c9a24a" class="pot"/><rect x="-10" y="-50" width="20" height="8" rx="3" fill="#6e4a30"/><rect x="-8" y="-30" width="16" height="16" fill="#fbf4e6"/><text y="-18" class="jar">茉</text></g><g transform="translate(910 250)"><rect x="-14" y="-44" width="28" height="44" rx="8" fill="#3f6f5a" class="pot"/><rect x="-10" y="-50" width="20" height="8" rx="3" fill="#6e4a30"/><rect x="-8" y="-30" width="16" height="16" fill="#fbf4e6"/><text y="-18" class="jar">普</text></g><g transform="translate(730 350)"><path d="M-12 0q-6-14 0-24h24q6 10 0 24z" fill="#e8efe9" class="pot"/></g><g transform="translate(770 350)"><path d="M-12 0q-6-14 0-24h24q6 10 0 24z" fill="#e8efe9" class="pot"/></g><g transform="translate(810 350)"><path d="M-12 0q-6-14 0-24h24q6 10 0 24z" fill="#e8efe9" class="pot"/></g><g transform="translate(870 350)"><path d="M-12 0q-6-14 0-24h24q6 10 0 24z" fill="#9fc4b6" class="pot"/></g><g transform="translate(920 350)"><path d="M-12 0q-6-14 0-24h24q6 10 0 24z" fill="#9fc4b6" class="pot"/></g></g><g id="lights"></g></g>
+  <g id="g-read" style="display:none"><rect width="1000" height="620" class="rwall"/><rect width="1000" height="28" class="rbeam"/><rect y="28" width="1000" height="7" class="rpil"/><rect width="20" height="470" class="rpil"/><rect x="980" width="20" height="470" class="rpil"/><rect y="410" width="1000" height="210" class="rmat2"/><g class="rmatl" stroke-width="2"><path d="M0 475H1000M0 545H1000M333 410V620M666 410V620"/></g><clipPath id="mc2"><circle cx="150" cy="210" r="95"/></clipPath><g clip-path="url(#mc2)"><rect x="55" y="115" width="190" height="190" fill="url(#wsky)"/><rect x="55" y="115" width="190" height="190" class="bamboo-bg"/><rect x="95" y="110" width="9" height="200" class="bamboo"/><path d="M95 180h9" stroke="#3f6f5a" stroke-width="2"/><path d="M104 178q18-10 30-4q-16 4-30 8z" class="bleaf"/><rect x="140" y="110" width="9" height="200" class="bamboo"/><path d="M140 150h9" stroke="#3f6f5a" stroke-width="2"/><path d="M149 148q18-10 30-4q-16 4-30 8z" class="bleaf"/><rect x="190" y="110" width="9" height="200" class="bamboo"/><path d="M190 200h9" stroke="#3f6f5a" stroke-width="2"/><path d="M199 198q18-10 30-4q-16 4-30 8z" class="bleaf"/><rect x="215" y="110" width="9" height="200" class="bamboo"/><path d="M215 140h9" stroke="#3f6f5a" stroke-width="2"/><path d="M224 138q18-10 30-4q-16 4-30 8z" class="bleaf"/></g><circle cx="150" cy="210" r="102" fill="none" class="lat" stroke-width="16"/><circle cx="150" cy="210" r="111" fill="none" class="rpil" stroke="currentColor" stroke-width="3" opacity=".0"/><g transform="translate(320 70)"><g transform="translate(0 0)"><rect width="88" height="270" class="paper2"/><path d="M0 174.2L19.799999999999997 152.2L33.0 165.4L48.4 141.2L66.0 163.2L88 150V194H0Z" class="ink1"/><path d="M0 183.0Q30.8 167.6 52.8 176.4T88 174.2V194H0Z" class="ink2"/><rect width="88" height="270" fill="none" class="lat" stroke-width="5"/></g><g transform="translate(92 0)"><rect width="88" height="270" class="paper2"/><path d="M0 174.2L19.799999999999997 152.2L33.0 165.4L48.4 141.2L66.0 163.2L88 150V194H0Z" class="ink1"/><path d="M0 183.0Q30.8 167.6 52.8 176.4T88 174.2V194H0Z" class="ink2"/><rect width="88" height="270" fill="none" class="lat" stroke-width="5"/></g><g transform="translate(184 0)"><rect width="88" height="270" class="paper2"/><path d="M0 174.2L19.799999999999997 152.2L33.0 165.4L48.4 141.2L66.0 163.2L88 150V194H0Z" class="ink1"/><path d="M0 183.0Q30.8 167.6 52.8 176.4T88 174.2V194H0Z" class="ink2"/><rect width="88" height="270" fill="none" class="lat" stroke-width="5"/></g><g transform="translate(276 0)"><rect width="88" height="270" class="paper2"/><path d="M0 174.2L19.799999999999997 152.2L33.0 165.4L48.4 141.2L66.0 163.2L88 150V194H0Z" class="ink1"/><path d="M0 183.0Q30.8 167.6 52.8 176.4T88 174.2V194H0Z" class="ink2"/><rect width="88" height="270" fill="none" class="lat" stroke-width="5"/></g><circle cx="290" cy="60" r="20" class="sunr"/><path d="M60 50q8-6 16 0M80 40q6-5 12 0" stroke="#4a4a4a" stroke-width="2" fill="none"/></g><g transform="translate(860 120)"><rect x="-6" width="12" height="40" class="rosew"/><rect x="-50" y="-4" width="100" height="10" class="rosew"/><rect x="-46" y="10" width="92" height="250" class="paper2"/><text y="80" class="cal">靜</text><text y="150" class="cal">讀</text><text y="220" class="cal">書</text></g><g transform="translate(940 412)"><rect x="-40" y="-60" width="80" height="60" rx="4" class="rosew"/><path d="M-24-60q-6-30 24-34q26 2 22 34z" fill="#8a6a4a"/><ellipse cx="0" cy="-100" rx="44" ry="18" class="pine"/><ellipse cx="-24" cy="-120" rx="26" ry="12" class="pine"/><ellipse cx="22" cy="-128" rx="22" ry="10" class="pine"/><path d="M0-62q-4-20 6-40q-14 6-24-20" stroke="#6e4a30" stroke-width="5" fill="none"/></g><g transform="translate(500 412)"><path d="M-18 0l4-26h28l4 26z" fill="#9a7a3a"/><ellipse cy="-26" rx="16" ry="4" fill="#b8913a"/><g class="smoke"><path d="M0-30q-8-14 0-26t0-26"/><path d="M4-34q8-12 0-22t2-24"/></g></g></g>
   <g id="rlayer"></g><g id="rfx" pointer-events="none"></g>
  </svg></div>
- <p class="muted" style="display:inline-block;background:var(--panel);border-radius:999px;padding:4px 14px;margin:10px 0 14px">Tap an empty chair to sit there.</p>
+ <p class="muted" style="display:inline-block;background:var(--panel);border-radius:999px;padding:4px 14px;margin:10px 0 14px">Tap an empty seat or cushion to sit there.</p>
 
  <div class="rgrid">
   <div class="panel"><h2 style="margin-top:0">Your character</h2>
@@ -309,15 +291,18 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
 .eq{display:inline-flex;gap:2px;align-items:end;height:14px}.eq i{width:3px;background:var(--matcha);height:4px;border-radius:2px}
 #radio.playing .eq i{animation:eq .8s ease-in-out infinite alternate}#radio.playing .eq i:nth-child(2){animation-delay:.2s}#radio.playing .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{to{height:14px}}
-.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 8px}
-.tracks button{font-size:14px;padding:0 6px;line-height:1.2}.tracks button.sel{background:var(--grad);color:#fff}
+[hidden]{display:none!important}
+.tracks{display:flex;gap:6px;margin:8px 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tracks button{flex:none;font-size:13px;min-height:36px;padding:0 12px;line-height:1.2}
+.mini{margin-left:auto;min-height:30px;width:30px;padding:0;font-size:18px;line-height:1}
+#radio.min .tracks,#radio.min label.a,#radio.min #spsaved,#radio.min #spform,#radio.min #spot small{display:none!important}.tracks button.sel{background:var(--grad);color:#fff}
 #radio .row{flex-wrap:nowrap}#vol{min-height:auto;padding:0;accent-color:var(--matcha)}
 #radio label.a{font-size:13px;color:var(--soft);display:flex;gap:6px;align-items:center;margin-top:6px}
 #auto{width:auto;min-height:auto;accent-color:var(--matcha)}
 #spot{display:none}#radio.sp #spot{display:block}#radio.sp .row,#radio.sp label.a,#radio.sp .eq{display:none}
-#spframe iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-bottom:8px}body.inroom #spframe iframe{width:280px}
+#spframe iframe{display:block;width:100%;height:80px;border:0;border-radius:12px;margin-bottom:8px}body.inroom #spframe iframe{width:280px}
 #spform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}#spform[hidden],#spsaved[hidden],#spchange[hidden]{display:none}
-#spsaved{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#spsaved button{font-size:13px;min-height:36px;padding:0 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#spsaved button.sel{background:var(--grad);color:#fff}
+#spsaved{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 0 4px}#spsaved button{flex:none;font-size:13px;min-height:34px;padding:0 12px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#spsaved button.sel{background:var(--grad);color:#fff}
 #spot small{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--soft);margin-top:6px}#spot small a,.lnk{color:var(--matcha-d);font-weight:700}
 .lnk{all:unset;cursor:pointer;text-decoration:underline}
 .spopen{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;background:#1db954;color:#0b2a14!important;text-decoration:none;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -325,8 +310,8 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
 @media(max-width:560px){#radio{width:calc(100vw - 130px);padding:10px 12px}#radio h3{font-size:14px}.tracks{margin:6px 0}.lg,#radio label.a{display:none}}
 </style>
 <aside id="radio" aria-label="Study music">
-  <h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="rtitle">Study radio</span></h3>
-  <div class="tracks"><button id="t-lofi" data-t="lofi">Lofi<span class="lg"> café</span></button><button id="t-spotify" data-t="spotify">Spotify</button></div>
+  <h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="rtitle">Study radio</span><button id="rmin" class="mini" aria-label="Make the music box smaller">–</button></h3>
+  <div class="tracks"><button id="t-guzheng" data-t="guzheng">Guzheng</button><button id="t-dizi" data-t="dizi">Bamboo flute</button><button id="t-tea" data-t="tea">Tea house</button><button id="t-lofi" data-t="lofi">Lofi</button><button id="t-spotify" data-t="spotify">Spotify</button></div>
   <div class="row"><button class="pri" id="mplay" aria-label="Play music" style="min-width:76px">Play</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="Volume"></div>
   <label class="a"><input type="checkbox" id="auto" checked> Play music when a focus session starts</label>
   <div id="spot">
@@ -363,7 +348,7 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
   <div id="bubble" role="status" aria-live="polite"></div>
   <button id="pbtn" aria-label="Say hi to Sora">
   <svg id="panda" viewBox="0 0 120 120">
-    <g class="bodyg"><g transform="translate(60 119) scale(1)" id="pbody"></g></g>
+    <g class="bodyg"><g transform="translate(60 120) scale(.92)" id="pbody"></g></g>
     <g id="zzz"><text x="92" y="20">z</text><text x="100" y="10">Z</text></g>
     <g id="hearts"><path d="M14 30c-4-4 2-9 5-5 3-4 9 1 5 5l-5 5z"/><path d="M98 30c-4-4 2-9 5-5 3-4 9 1 5 5l-5 5z"/></g>
   </svg></button>
@@ -426,11 +411,12 @@ const views=['focus','habits','reading','room'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'focus';
   views.forEach(n=>$('v-'+n).classList.toggle('on',n===v));document.body.classList.toggle('inroom',v==='room');if(v==='room')setTimeout(()=>renderRoom(),0);
   document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
-addEventListener('hashchange',()=>{route();if(location.hash==='#reading'&&!mus.on)say("Some soft lofi for reading? 📖")});route();
+addEventListener('hashchange',()=>{route();if(location.hash==='#reading'&&!mus.on)say("Try the bamboo flute for reading 🎋")});route();
 
 /* ---------- music: generated live in the browser ---------- */
 const mus={on:false,track:'lofi',ac:null,out:null,timer:null,step:0,next:0,noise:null,crk:null,cache:{}};
-try{mus.track=localStorage.getItem('fhr-track')==='spotify'?'spotify':'lofi'}catch(e){}
+const TR={guzheng:'Guzheng garden',dizi:'Bamboo flute',tea:'Tea house',lofi:'Lofi café',spotify:'Spotify'};
+try{const v=localStorage.getItem('fhr-track');mus.track=TR[v]?v:'guzheng'}catch(e){}
 const mf=m=>440*2**((m-69)/12);
 function initAudio(){if(mus.ac)return mus.ac;const ac=new (window.AudioContext||window.webkitAudioContext)();mus.ac=ac;
   const out=ac.createGain();out.gain.value=$('vol').value/100*.8;out.connect(ac.destination);mus.out=out;
@@ -454,9 +440,39 @@ function lofiStep(t,s){const bar=Math.floor(s/16)%4,st=s%16,[root,ch]=LOFI[bar],
   if(st===4||st===12)noiseHit(t,'bandpass',1700,.22,.16);
   if(st%2===0)noiseHit(t,'highpass',7500,st%4?.035:.055,.04);
   if(st%2===0&&Math.random()<.16)keys(t,PENT[Math.floor(Math.random()*PENT.length)],.9,.05)}
-function schedule(){const ac=mus.ac,dur=60/76/4;
-  while(mus.next<ac.currentTime+.25){lofiStep(mus.next,mus.step);mus.step++;mus.next+=dur}}
-function startMusic(){if(mus.track==='spotify'){drawRadio();return}try{const ac=initAudio();ac.resume();mus.on=true;mus.step=0;mus.next=ac.currentTime+.08;
+const PENTA=[50,52,54,57,59,62,64,66,69,71,74,76,78,81,83,86],PCS=[2,4,6,9,11];
+const snap=m=>{for(let d=0;d<3;d++){if(PCS.includes((m+d)%12))return m+d;if(PCS.includes((m-d+120)%12))return m-d}return m};
+function zith(t,m,v,dec,bend){const ac=mus.ac,f=mf(m),o=ac.createOscillator(),o2=ac.createOscillator(),g=env(t,v,.004,dec),g2=ac.createGain(),lp=ac.createBiquadFilter();
+  o.type='triangle';o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.3;
+  if(bend){o.frequency.setValueAtTime(f*.97,t);o.frequency.linearRampToValueAtTime(f,t+.14)}else o.frequency.value=f;
+  lp.type='lowpass';lp.frequency.setValueAtTime(4200,t);lp.frequency.exponentialRampToValueAtTime(900,t+dec);
+  o.connect(g);o2.connect(g2).connect(g);g.connect(lp).connect(mus.bus);o.start(t);o2.start(t);o.stop(t+dec+.1);o2.stop(t+dec+.1)}
+function flute(t,m,len,v){const ac=mus.ac,f=mf(m),o=ac.createOscillator(),o2=ac.createOscillator(),lfo=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain(),g2=ac.createGain();
+  o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f;lfo.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.007,t+.45);
+  lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);g2.gain.value=.22;o2.connect(g2).connect(g);o.connect(g);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.09);g.gain.linearRampToValueAtTime(v*.75,t+len*.75);g.gain.linearRampToValueAtTime(0,t+len);
+  g.connect(mus.bus);[o,o2,lfo].forEach(n=>{n.start(t);n.stop(t+len+.05)});noiseHit(t,'bandpass',f*2,.025,.14)}
+function wood(t,f){const ac=mus.ac,o=ac.createOscillator();o.type='sine';o.frequency.value=f;const g=env(t,.22,.001,.07);o.connect(g).connect(mus.out);o.start(t);o.stop(t+.12)}
+function gzStep(t,s){const bar=Math.floor(s/8)%4,st=s%8,root=[50,45,47,43][bar];
+  if(st===0){zith(t,root-12,.3,3.4);zith(t+.012,root-5,.16,2.8)}
+  zith(t,snap(root+[0,4,7,12,16,12,7,4][st]),.11,1.7);
+  if(st%2===0&&Math.random()<.55)zith(t+.006,PENTA[9+Math.floor(Math.random()*6)],.19,2.6,Math.random()<.35);
+  if(bar===3&&st===6)for(let i=0;i<9;i++)zith(t+i*.035,PENTA[5+i],.09,1.2)}
+function diStep(t,s){const st=s%16,bar=Math.floor(s/16)%4,root=[50,47,43,45][bar];
+  if(st===0){zith(t,root-12,.24,4);zith(t+.02,root-5,.11,3)}
+  if(st%4===2)zith(t,snap(root+12+[0,4,7,4][(st>>2)%4]),.06,1.4);
+  if((mus.fl||0)<=s){const len=[2,3,4,6][Math.floor(Math.random()*4)];mus.mel=Math.max(7,Math.min(14,(mus.mel??10)+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));
+    if(Math.random()<.85)flute(t,PENTA[mus.mel],len*60/66/2*.95,.15);mus.fl=s+len}}
+function teaStep(t,s){const st=s%8,bar=Math.floor(s/8)%4,root=[50,43,45,50][bar];
+  if(st===0)zith(t,root-12,.28,2.2);
+  if(st===0||st===3||st===6)wood(t,st===0?820:1150);
+  if(st===4)wood(t,620);
+  if(st%2===1&&Math.random()<.7)zith(t,PENTA[6+Math.floor(Math.random()*8)],.12,.55);
+  if(st===2&&Math.random()<.6){const m=PENTA[9+Math.floor(Math.random()*5)];for(let i=0;i<6;i++)zith(t+i*.055,m,.07,.28)}}
+const STEP={lofi:[lofiStep,60/76/4],guzheng:[gzStep,60/72/2],dizi:[diStep,60/66/2],tea:[teaStep,60/88/2]};
+function schedule(){const ac=mus.ac,[fn,dur]=STEP[mus.track]||STEP.guzheng;
+  while(mus.next<ac.currentTime+.25){fn(mus.next,mus.step);mus.step++;mus.next+=dur}}
+function startMusic(){if(mus.track==='spotify'){drawRadio();return}try{const ac=initAudio();ac.resume();mus.on=true;mus.step=0;mus.fl=0;mus.mel=10;mus.next=ac.currentTime+.08;
   if(mus.track==='lofi'){const c=ac.createBufferSource();c.buffer=mus.crkBuf;c.loop=true;const g=ac.createGain();g.gain.value=.5;c.connect(g).connect(mus.out);c.start();mus.crk=c}
   clearInterval(mus.timer);mus.timer=setInterval(schedule,40);schedule()}catch(e){say("Sorry, music can't play in this browser.")}drawRadio()}
 function stopMusic(){mus.on=false;clearInterval(mus.timer);try{mus.crk?.stop()}catch(e){}mus.crk=null;
@@ -465,8 +481,10 @@ function stopMusic(){mus.on=false;clearInterval(mus.timer);try{mus.crk?.stop()}c
     const rv=mus.ac.createConvolver();rv.buffer=mus.rv.buffer;const wet=mus.ac.createGain();wet.gain.value=.32;rv.connect(wet).connect(nb);mus.rv=rv;const dry=mus.ac.createGain();dry.connect(nb);dry.connect(rv);mus.bus=dry}
   drawRadio()}
 function drawRadio(){const sp=mus.track==='spotify';$('radio').classList.toggle('playing',mus.on);$('radio').classList.toggle('sp',sp);$('mplay').textContent=mus.on?'Pause':'Play';$('mplay').setAttribute('aria-label',mus.on?'Pause music':'Play music');
-  ['lofi','spotify'].forEach(k=>$('t-'+k).classList.toggle('sel',mus.track===k));$('rtitle').textContent=sp?'Your Spotify music':mus.on?'Now playing · lofi café':'Study radio'}
-$('mplay').onclick=()=>{mus.on?stopMusic():(startMusic(),say("Ooh, lofi vibes ☕"))};
+  Object.keys(TR).forEach(k=>$('t-'+k).classList.toggle('sel',mus.track===k));$('rtitle').textContent=sp?'Your Spotify music':mus.on?'Now playing · '+TR[mus.track]:'Study radio'}
+$('mplay').onclick=()=>{mus.on?stopMusic():(startMusic(),say(mus.track==='lofi'?"Ooh, lofi vibes ☕":"Ahh, "+TR[mus.track].toLowerCase()+" 🎶"))};
+$('rmin').onclick=()=>{const m=$('radio').classList.toggle('min');$('rmin').textContent=m?'+':'–';$('rmin').setAttribute('aria-label',m?'Show the whole music box':'Make the music box smaller');try{localStorage.setItem('fhr-rmin',m?'1':'')}catch(e){}};
+try{if(localStorage.getItem('fhr-rmin')){$('radio').classList.add('min');$('rmin').textContent='+'}}catch(e){}
 document.querySelectorAll('.tracks button').forEach(b=>b.onclick=()=>{mus.track=b.dataset.t;try{localStorage.setItem('fhr-track',mus.track)}catch(e){}if(mus.on){stopMusic();startMusic()}else drawRadio();if(mus.track==='spotify'){drawSpot();say(spot.cur?"Press play on Spotify 🎧":"Paste a Spotify link and I'll put it on 🎧")}});
 
 /* ---------- Spotify: pick your own playlist, album or song ---------- */
@@ -477,9 +495,8 @@ const saveSpot=()=>{try{localStorage.setItem('fhr-spot',JSON.stringify(spot))}ca
 const spLink=s=>`https://open.spotify.com/${s.type}/${s.id}`;
 const spLabel=(s,i)=>s.name||(s.type[0].toUpperCase()+s.type.slice(1)+(i>=0?' '+(i+1):''));
 function drawSpot(){const c=spot.cur,form=!c||spEdit,f=$('spframe');
-  $('spform').hidden=!form;$('spchange').hidden=form;
-  $('spsaved').hidden=!form||!spot.saved.length;
-  $('spsaved').innerHTML=spot.saved.map((s,i)=>`<button type="button" data-i="${i}" class="${c&&c.id===s.id?'sel':''}">${esc(spLabel(s,i))}</button>`).join('');
+  $('spform').hidden=!form;$('spchange').hidden=true;$('spchange').parentNode.hidden=!form;$('sphint').hidden=!form;$('spsaved').hidden=false;
+  $('spsaved').innerHTML=spot.saved.map((s,i)=>`<button type="button" data-i="${i}" class="${c&&c.id===s.id&&!spEdit?'sel':''}">${esc(spLabel(s,i))}</button>`).join('')+`<button type="button" data-add="1" class="${form?'sel':''}" aria-label="Add a Spotify link">＋ Add</button>`;
   if(!c){f.innerHTML='';delete f.dataset.src;return}
   if(SP_EMBED){const src=`https://open.spotify.com/embed/${c.type}/${c.id}?utm_source=generator`;
     if(f.dataset.src!==src){f.dataset.src=src;f.innerHTML=`<iframe title="Spotify player" src="${src}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`}}
@@ -490,7 +507,7 @@ $('spform').onsubmit=async e=>{e.preventDefault();const m=$('spurl').value.match
   spot.saved=[s,...spot.saved.filter(x=>x.id!==s.id)].slice(0,6);spot.cur=s;spEdit=false;saveSpot();drawSpot();
   say(SP_EMBED?"Got it! Press play on the Spotify player 🎶":"Saved! Tap the green button to open it in Spotify 🎶");
   if(SP_EMBED&&!s.name)try{const r=await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(spLink(s))),j=await r.json();if(j&&j.title){s.name=String(j.title).slice(0,40);saveSpot();drawSpot()}}catch(e){}};
-$('spsaved').onclick=e=>{const b=e.target.closest('button');if(!b)return;spot.cur=spot.saved[+b.dataset.i];spEdit=false;saveSpot();drawSpot()};
+$('spsaved').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add){spEdit=!spEdit||!spot.cur;drawSpot();if(spEdit)$('spurl').focus();return}spot.cur=spot.saved[+b.dataset.i];spEdit=false;saveSpot();drawSpot()};
 $('spchange').onclick=()=>{spEdit=true;drawSpot();$('spurl').focus()};
 drawSpot();
 $('vol').oninput=()=>{if(mus.out)mus.out.gain.setTargetAtTime($('vol').value/100*.8,mus.ac.currentTime,.05)};
@@ -594,14 +611,15 @@ function renderBooks(){const bs=list('book'),yr=String(new Date().getFullYear())
   $('bempty').style.display=shown.length?'none':''}
 
 /* ---------- online study room ---------- */
-const ANIM={bun:{l:'High bun',i:'#7a4a3a',em:'🌸'},long:{l:'Flowing hair',i:'#6a4a3a',em:'🌸'},twin:{l:'Double buns',i:'#4f6a8a',em:'🌸'},pony:{l:'Ponytail',i:'#7a5a4a',em:'🌸'},bob:{l:'Bob',i:'#8a5a6a',em:'🌸'},short:{l:'Scholar',i:'#4a3a32',em:'🌸'}};
+const ANIM={bun:{l:'High bun',i:'#e86a7a',em:'🌸'},long:{l:'Flowing hair',i:'#e86a7a',em:'🌸'},twin:{l:'Double buns',i:'#e8869a',em:'🌸'},pony:{l:'Ponytail',i:'#e86a7a',em:'🌸'},bob:{l:'Bob',i:'#e86a7a',em:'🌸'},topknot:{l:'Topknot (boy)',i:'#c98a6a',m:1,em:'🌸'},tied:{l:'Half-up (boy)',i:'#c98a6a',m:1,em:'🌸'},short:{l:'Short (boy)',i:'#c98a6a',m:1,em:'🌸'}};
+const PLN={library:'library',cafe:'café',read:'reading room'};
 const HAIRS=['#2b2230','#4a3328','#7a5040','#c9a46a','#e9b5c5','#9cc9bd','#b3aad6','#e9e4dc'];
 const OUTFITS=[['#f6cdd5','#3f8f7b'],['#8fc9b4','#f2a7b8'],['#f8f1e3','#3f8f7b'],['#2f4a45','#d6b25e'],['#e79db4','#fbeed3'],['#a9cfe8','#f0b6c8'],['#b48ac0','#f5dea0'],['#f2b48a','#3f8f7b']];
 const ACC={flower:'🌸 Blossom',pin:'✨ Gold pin',ribbon:'🎀 Ribbon',none:'None'};
 const sashOf=c=>(OUTFITS.find(o=>o[0]===c)||[0,'#3f8f7b'])[1];
 const shade=(hex,f)=>{const n=parseInt(String(hex).slice(1),16)||0;return '#'+[n>>16&255,n>>8&255,n&255].map(v=>Math.min(255,Math.round(v*f)).toString(16).padStart(2,'0')).join('')};
 const fl=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${[0,72,144,216,288].map(r=>`<ellipse cy="-4" rx="3" ry="4.4" fill="#f7b6c6" transform="rotate(${r})"/>`).join('')}<circle r="2" fill="#f4d27a"/></g>`;
-const face=(a,c,h,x)=>`<svg viewBox="-40 -126 80 86" width="44" height="44" aria-hidden="true">${animal(a,c,'idle',h,x)}</svg>`;
+const face=(a,c,h,x)=>`<svg viewBox="-40 -130 80 90" width="44" height="44" aria-hidden="true">${animal(a,c,'idle',h,x)}</svg>`;
 const COLS=OUTFITS.map(o=>o[0]);
 const STS={focus:'📚 Studying',read:'📖 Reading',break:'☕ On a break',idle:'🌿 Chilling'};
 const RX=['👋','❤️','🔥','☕','👏','🌱'];
@@ -614,49 +632,64 @@ if(!ANIM[prof.a])prof.a='long';
 if(!prof.n){const A=['Sleepy','Cozy','Busy','Happy','Quiet','Brave','Sunny'];prof.n=A[Math.floor(Math.random()*A.length)]+' '+['Star','Moon','Cloud','Petal','Dream','Sky'][Math.floor(Math.random()*6)]}
 if(prof.seat<0)prof.seat=Math.floor(Math.random()*SEATS.length);
 const saveProf=()=>{try{localStorage.setItem('fhr-prof',JSON.stringify(prof))}catch(e){}};saveProf();
-const clean=p=>({n:String(p.n||'Someone').slice(0,24),a:ANIM[p.a]?p.a:'long',h:/^#[0-9a-f]{6}$/i.test(p.h)?p.h:'#2b2230',x:ACC[p.x]?p.x:'none',c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:COLS[0],pl:p.pl==='cafe'?'cafe':'library',
+const clean=p=>({n:String(p.n||'Someone').slice(0,24),a:ANIM[p.a]?p.a:'long',h:/^#[0-9a-f]{6}$/i.test(p.h)?p.h:'#2b2230',x:ACC[p.x]?p.x:'none',c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:COLS[0],pl:PLN[p.pl]?p.pl:'library',
   seat:Number.isInteger(p.seat)&&p.seat>=0&&p.seat<SEATS.length?p.seat:-1,st:STS[p.st]?p.st:'idle',task:String(p.task||'').slice(0,60),end:+p.end||0,fm:Math.max(0,Math.min(1440,Math.round(+p.fm||0))),since:+p.since||0,
   msg:p.msg&&typeof p.msg.t==='string'?{t:p.msg.t.slice(0,140),at:+p.msg.at||0}:null,react:p.react&&RX.includes(p.react.e)?{e:p.react.e,at:+p.react.at||0}:null});
 function myState(){const auto=tick?(mode==='focus'?'focus':'break'):null;
   return {n:(prof.n||'Someone').slice(0,24),a:prof.a,c:prof.c,h:prof.h,x:prof.x,pl:prof.place,seat:prof.seat,st:auto||prof.st,task:$('task').value.trim().slice(0,60),end:tick?end:0,fm:list('session').filter(x=>x.date===today()).reduce((a,x)=>a+x.mins,0),since:ROOM.t0}}
 function statText(c){let s=STS[c.st];if(c.end>Date.now()&&(c.st==='focus'||c.st==='break'))s+=' · '+Math.ceil((c.end-Date.now())/60000)+'m left';return s}
-function animal(a,col,st,h,x,bud){const A=ANIM[a]||ANIM.long,sk='#ffeadf',ink='#3a2b2b',dy=(st==='focus'||st==='read')?2:0,sash=sashOf(col),trim=shade(col,.78);h=h||'#2b2230';const hs=shade(h,1.5);let s='';
-  if(a==='long'||a==='bun')s+=`<path d="M-30-78C-34-112 34-112 30-78L34-14Q26-6 18-14L16-40H-16L-18-14Q-26-6-34-14Z" fill="${h}"/>`;
-  if(a==='bob')s+=`<path d="M-31-76C-34-112 34-112 31-76L31-50Q24-44 16-48H-16Q-24-44-31-50Z" fill="${h}"/>`;
-  if(a==='twin')s+=`<path d="M-28-84Q-40-60-34-40Q-30-34-26-40Q-30-60-22-76Z" fill="${h}"/><path d="M28-84Q40-60 34-40Q30-34 26-40Q30-60 22-76Z" fill="${h}"/>`;
-  if(a==='pony')s+=`<path d="M14-104Q44-104 40-64Q38-36 28-26Q32-62 12-92Z" fill="${h}"/>`;
-  if(a==='short')s+=`<path d="M-29-80C-32-110 32-110 29-80L28-62H-28Z" fill="${h}"/>`;
-  s+=`<path d="M-31 0Q-32-40 0-46Q32-40 31 0Z" fill="${col}"/><path d="M-11-45L0-27L11-45Z" fill="#fbf4e6"/><path d="M-11-45L5-22M11-45L-2-32" stroke="${trim}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  s+=`<rect x="-30.5" y="-22" width="61" height="7" fill="${sash}"/><path d="M4-15q4 10 1 15M8-15q6 8 7 14" stroke="${sash}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="6" cy="-18.5" r="2.6" fill="${shade(sash,.8)}"/>`;
-  s+=`<path d="M-29-38Q-44-18-36-2L-20-6Q-25-22-22-36Z" fill="${col}"/><path d="M29-38Q44-18 36-2L20-6Q25-22 22-36Z" fill="${col}"/><path d="M-36-2L-20-6M36-2L20-6" stroke="${trim}" stroke-width="2.4" stroke-linecap="round"/>`;
-  s+=`<rect x="-5.5" y="-50" width="11" height="7" fill="${sk}"/><path d="M-25-80Q-26-52 0-43Q26-52 25-80Q25-101 0-101Q-25-101-25-80Z" fill="${sk}"/><ellipse cx="-15.5" cy="-58.5" rx="5" ry="2.6" fill="#f5a3b3" opacity=".6"/><ellipse cx="15.5" cy="-58.5" rx="5" ry="2.6" fill="#f5a3b3" opacity=".6"/>`;
-  const shut=`<path d="M-15.5 -66q5 4 10 0M5.5 -66q5 4 10 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;let wh='',ir='',la='';
-  [-10.5,10.5].forEach(e=>{const y=-67+dy;wh+=`<ellipse cx="${e}" cy="${y}" rx="5.2" ry="6.4" fill="#fff"/>`;ir+=`<ellipse cx="${e}" cy="${y+.6}" rx="4.2" ry="5.5" fill="${A.i}"/><ellipse cx="${e}" cy="${y+1.2}" rx="2" ry="2.8" fill="#2a1a1a"/><circle cx="${e-1.6}" cy="${y-1.8}" r="1.6" fill="#fff"/><circle cx="${e+1.5}" cy="${y+3.4}" r=".8" fill="#fff"/>`;la+=`<path d="M${e-5.8} ${y-2}Q${e} ${y-8.6} ${e+5.8} ${y-2}" stroke="${ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M${e+(e<0?-5.8:5.8)} ${y-2}l${e<0?-1.8:1.8} -1.4" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>`});
-  if(bud)s+=`<g class="lid">${wh}<g id="pupils">${ir}</g>${la}</g><g class="closed">${shut}</g>`;
-  else s+=st==='break'?shut+`<text x="28" y="-104" font-size="16" font-weight="800" fill="#3f8f7b">z</text>`:wh+ir+la;
-  s+=`<path d="M-2.4-53q2.4 2 4.8 0" stroke="#c0637a" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-  s+=a==='short'?`<path d="M-27-72Q-32-108 0-107Q32-108 27-72Q25-82 20-84Q17-78 13-87Q7-80 3-90Q-3-81-9-88Q-14-79-19-86Q-23-80-27-72Z" fill="${h}"/>`
-    :`<path d="M-27-72Q-31-107 2-106Q31-106 27-72Q26-86 17-90Q13-84 5-81Q9-87 7-93Q-1-87-9-86Q-6-82-5-79Q-14-82-20-86Q-24-80-27-72Z" fill="${h}"/><path d="M-27-80Q-30-54-22-42Q-24-60-21-77ZM27-80Q30-54 22-42Q24-60 21-77Z" fill="${h}"/>`;
-  if(a==='bun')s+=`<ellipse cy="-108" rx="13" ry="10" fill="${h}"/><path d="M-8-111q8-5 16 0" stroke="${hs}" stroke-width="1.8" fill="none" opacity=".6"/>`;
-  if(a==='twin')s+=`<circle cx="-19" cy="-101" r="9" fill="${h}"/><circle cx="19" cy="-101" r="9" fill="${h}"/>`;
-  if(a==='long')s+=`<ellipse cy="-104" rx="9" ry="5.5" fill="${h}"/>`;
-  if(a==='pony')s+=`<circle cx="14" cy="-102" r="4.5" fill="#d6b25e"/>`;
-  s+=`<path d="M-15-99Q-4-104 9-100" stroke="#fff" stroke-opacity=".4" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
-  if(x==='flower')s+=fl(-19,-96,1)+fl(-26,-88,.7);
-  if(x==='pin')s+=`<path d="M6-110L26-96" stroke="#d6b25e" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="-110" r="3.2" fill="#f3a7b8" stroke="#d6b25e"/><path d="M22-98v10M26-96v8" stroke="#d6b25e" stroke-width="1"/><circle cx="22" cy="-87" r="1.8" fill="#8fc9b4"/><circle cx="26" cy="-87.5" r="1.8" fill="#f3a7b8"/>`;
-  if(x==='ribbon')s+=`<path d="M15-100l-8-6v12zM15-100l8-6v12z" fill="#3f8f7b"/><circle cx="15" cy="-100" r="2.4" fill="#2c6b5b"/><path d="M14-98l-3 14M16-98l4 13" stroke="#3f8f7b" stroke-width="2" stroke-linecap="round"/>`;
-  if(bud)s+=`<g id="book"><path d="M-24-24l24 5 24-5v18l-24 5-24-5z" fill="#fbf4e6" stroke="#c9a24a" stroke-width="1.2"/><path d="M0-19v18" stroke="#c9a24a" stroke-width="1.5"/><path d="M-20-21l16 3.5M-20-16l16 3.5M20-21l-16 3.5M20-16l-16 3.5" stroke="#9cb8ae" stroke-width="1.2"/></g><ellipse cx="-21" cy="-9" rx="5" ry="4.6" fill="${sk}"/><ellipse cx="21" cy="-9" rx="5" ry="4.6" fill="${sk}"/>`;
+function animal(a,col,st,h,x,bud){const A=ANIM[a]||ANIM.long,sk='#fff0e6',OL='#4a3026',dy=(st==='focus'||st==='read')?2:0,sash=sashOf(col),trim=shade(col,.75),male=!!A.m;h=h||'#2b2230';
+  const hl=shade(h,.55),hs=shade(h,1.7),o=`stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"`,ho=`stroke="${hl}" stroke-width="1.5" stroke-linejoin="round"`;let s='';
+  if(a==='long'||a==='bun'||a==='tied')s+=`<path d="M-31-80C-36-118 36-118 31-80L35-14Q27-4 18-14L16-40H-16L-18-14Q-27-4-35-14Z" fill="${h}" ${ho}/>`;
+  if(a==='bob')s+=`<path d="M-33-78C-36-118 36-118 33-78L33-50Q25-42 16-48H-16Q-25-42-33-50Z" fill="${h}" ${ho}/>`;
+  if(a==='twin')s+=`<path d="M-30-62Q-46-50-41-28Q-36-20-30-30Q-35-44-26-56Z" fill="${h}" ${ho}/><path d="M30-62Q46-50 41-28Q36-20 30-30Q35-44 26-56Z" fill="${h}" ${ho}/>`;
+  if(a==='pony')s+=`<path d="M12-110Q46-110 42-66Q40-36 28-24Q34-64 10-96Z" fill="${h}" ${ho}/>`;
+  if(a==='short'||a==='topknot')s+=`<path d="M-31-82C-34-118 34-118 31-82L31-62H-31Z" fill="${h}" ${ho}/>`;
+  s+=`<path d="M-27 0Q-28-38 0-46Q28-38 27 0Z" fill="${col}" ${o}/><path d="M-10-45L0-28L10-45Z" fill="#fbf4e6"/><path d="M-10-45L5-23M10-45L-2-33" stroke="${trim}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  s+=`<rect x="-26.5" y="-22" width="53" height="7" fill="${sash}" ${o}/>`+(male?`<rect x="-3" y="-21" width="6" height="5" fill="#d6b25e"/>`:`<path d="M3-15q4 10 1 15M7-15q6 8 7 14" stroke="${sash}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="5" cy="-18.5" r="2.8" fill="${shade(sash,.8)}"/>`);
+  s+=`<path d="M-26-38Q-42-18-34 0L-18-4Q-23-22-20-36Z" fill="${col}" ${o}/><path d="M26-38Q42-18 34 0L18-4Q23-22 20-36Z" fill="${col}" ${o}/><path d="M-34 0L-18-4M34 0L18-4" stroke="${trim}" stroke-width="2.6" stroke-linecap="round"/><circle cx="-29" cy="-20" r="1.3" fill="#e8c26a"/><circle cx="29" cy="-20" r="1.3" fill="#e8c26a"/>`;
+  s+=`<rect x="-5" y="-50" width="10" height="7" fill="${sk}"/><path d="M-29-80Q-30-50 0-44Q30-50 29-80Q29-108 0-108Q-29-108-29-80Z" fill="${sk}" ${o}/>`;
+  s+=`<ellipse cx="-17.5" cy="-56.5" rx="5.5" ry="3" fill="#f59aaa" opacity=".5"/><ellipse cx="17.5" cy="-56.5" rx="5.5" ry="3" fill="#f59aaa" opacity=".5"/><path d="M-21-55l2-3M-18-55l2-3M15-55l2-3M18-55l2-3" stroke="#e06a80" stroke-width="1" opacity=".7"/>`;
+  const shut=`<path d="M-17 -66q5.5 4 11 0M6 -66q5.5 4 11 0" stroke="${OL}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;let ir='',la='';
+  [-11.5,11.5].forEach(e=>{const y=-67+dy;ir+=`<ellipse cx="${e}" cy="${y}" rx="6.4" ry="${male?7:7.8}" fill="#2a1814"/><ellipse cx="${e}" cy="${y+3.8}" rx="4" ry="2.4" fill="${A.i}"/><circle cx="${e-2}" cy="${y-3}" r="2.3" fill="#fff"/><circle cx="${e+2.4}" cy="${y+.6}" r="1" fill="#fff"/>`;la+=`<path d="M${e-7.2} ${y-3.6}Q${e} ${y-10.4} ${e+7.2} ${y-3.6}" stroke="#2a1814" stroke-width="2.4" fill="none" stroke-linecap="round"/>`});
+  if(bud)s+=`<g class="lid"><g id="pupils">${ir}</g>${la}</g><g class="closed">${shut}</g>`;
+  else s+=st==='break'?shut+`<text x="30" y="-110" font-size="16" font-weight="800" fill="#3f8f7b">z</text>`:ir+la;
+  s+=`<path d="M-3.2-54.5q1.6 2 3.2 0q1.6 2 3.2 0" stroke="${OL}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  s+=`<path d="M-30-74Q-34-112 0-112Q34-112 30-74Q28-86 23-91Q23-81 19-75Q17-87 11-93Q10-81 5-73Q3-86-2-95Q-5-83-10-75Q-11-87-15-93Q-19-83-23-77Q-23-87-26-89Q-28-82-30-74Z" fill="${h}" ${ho}/>`;
+  s+=male?`<path d="M-30-80Q-33-64-27-56Q-28-68-25-78ZM30-80Q33-64 27-56Q28-68 25-78Z" fill="${h}" ${ho}/>`:`<path d="M-30-80Q-35-56-26-40Q-27-58-24-77ZM30-80Q35-56 26-40Q27-58 24-77Z" fill="${h}" ${ho}/>`;
+  s+=`<path d="M-1-111q-7-10 3-15q-2 7 3 9" fill="none" stroke="${h}" stroke-width="2.6" stroke-linecap="round"/>`;
+  if(a==='bun')s+=`<ellipse cy="-114" rx="13" ry="9" fill="${h}" ${ho}/>`;
+  if(a==='twin')s+=`<circle cx="-21" cy="-104" r="9.5" fill="${h}" ${ho}/><circle cx="21" cy="-104" r="9.5" fill="${h}" ${ho}/>`;
+  if(a==='long')s+=`<ellipse cy="-109" rx="9" ry="5" fill="${h}" ${ho}/>`;
+  if(a==='pony')s+=`<circle cx="13" cy="-108" r="4.5" fill="#d6b25e" ${o}/>`;
+  if(a==='topknot')s+=`<ellipse cy="-115" rx="8" ry="7" fill="${h}" ${ho}/><path d="M-7-117h14l-2-8h-10z" fill="#d6b25e" ${o}/><path d="M-14-121H14" stroke="#b8913a" stroke-width="1.8" stroke-linecap="round"/>`;
+  if(a==='tied')s+=`<ellipse cy="-110" rx="9" ry="5" fill="${h}" ${ho}/><path d="M-5-108q5 3 10 0" stroke="#3f8f7b" stroke-width="2.6" fill="none"/><path d="M5-108q6 6 4 14" stroke="#3f8f7b" stroke-width="2" fill="none"/>`;
+  s+=`<path d="M-17-104Q-4-110 12-105" stroke="${hs}" stroke-opacity=".45" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  if(x==='flower')s+=fl(-21,-101,1)+fl(-28,-93,.7);
+  if(x==='pin')s+=`<path d="M6-114L28-98" stroke="#d6b25e" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="-114" r="3.2" fill="#f3a7b8" stroke="#d6b25e"/><path d="M24-100v10M28-98v8" stroke="#d6b25e" stroke-width="1"/><circle cx="24" cy="-89" r="1.8" fill="#8fc9b4"/><circle cx="28" cy="-89.5" r="1.8" fill="#f3a7b8"/>`;
+  if(x==='ribbon')s+=`<path d="M18-104l-8-6v12zM18-104l8-6v12z" fill="#e0606f" ${o}/><circle cx="18" cy="-104" r="2.4" fill="#b8404f"/>`;
+  if(bud)s+=`<g id="book"><path d="M-24-24l24 5 24-5v18l-24 5-24-5z" fill="#fbf4e6" stroke="#c9a24a" stroke-width="1.2"/><path d="M0-19v18" stroke="#c9a24a" stroke-width="1.5"/><path d="M-20-21l16 3.5M-20-16l16 3.5M20-21l-16 3.5M20-16l-16 3.5" stroke="#9cb8ae" stroke-width="1.2"/></g><ellipse cx="-21" cy="-9" rx="5" ry="4.6" fill="${sk}" ${o}/><ellipse cx="21" cy="-9" rx="5" ry="4.6" fill="${sk}" ${o}/>`;
   return s}
+$('pbody').innerHTML=animal('bun','#f6cdd5','idle','#4a3328','pin',true);
 $('pbody').innerHTML=animal('bun','#f6cdd5','idle','#2b2230','pin',true);
-function prop(c){const paw='#ffe9de';let s='';
-  if(c.st==='focus')s=`<rect x="-20" y="-30" width="40" height="28" rx="3" fill="#cfd5d8"/><path d="M-4-17q4-7 8 0q-4 5-8 0z" fill="#8cbf6a"/>`;
-  else if(c.st==='read')s=`<path d="M-24-3L0 1L24-3L24-17L0-13L-24-17Z" fill="#fffdf6" stroke="#c9b28a" stroke-width="1.5"/><path d="M0 1V-13" stroke="#c9b28a" stroke-width="1.5"/>`;
-  else s=`<rect x="14" y="-18" width="14" height="16" rx="3" fill="#fff" stroke="#c9b28a" stroke-width="1.5"/><path d="M28-14q6 3 0 8" stroke="#c9b28a" stroke-width="2" fill="none"/>${c.st==='break'?'<path d="M19-24q-3-5 0-9M24-24q-3-5 0-9" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>':''}`;
-  return s+`<circle cx="-18" cy="-1" r="6.5" fill="${paw}" stroke="rgba(0,0,0,.1)"/><circle cx="18" cy="-1" r="6.5" fill="${paw}" stroke="rgba(0,0,0,.1)"/>`}
-const chairSvg=pl=>pl==='cafe'?`<path d="M-26 0V-56a26 26 0 0 1 52 0V0" class="cchair" stroke-width="7"/><path d="M-26-38H26" class="cchair" stroke-width="5"/><rect x="-30" y="-80" width="60" height="80" fill="transparent"/>`:`<rect x="-30" y="-80" width="60" height="80" rx="14" class="chair"/>`;
-function tableSvg(pl,cx,y,s){if(pl==='cafe')return [-100,100].map(o=>{const x=cx+o*s;return `<rect x="${x-5*s}" y="${y+10*s}" width="${10*s}" height="${62*s}" fill="#4a3a2e"/><ellipse cx="${x}" cy="${y+72*s}" rx="${26*s}" ry="${5*s}" fill="#4a3a2e"/><ellipse cx="${x}" cy="${y+4*s}" rx="${92*s}" ry="${14*s}" class="ctable"/>`}).join('');
-  return `<rect x="${cx-190*s}" y="${y}" width="${12*s}" height="${70*s}" class="wood2"/><rect x="${cx+178*s}" y="${y}" width="${12*s}" height="${70*s}" class="wood2"/><rect x="${cx-200*s}" y="${y+12*s}" width="${400*s}" height="${24*s}" class="wood2"/><rect x="${cx-212*s}" y="${y-2*s}" width="${424*s}" height="${15*s}" rx="${4*s}" class="wood"/>
-  <circle cx="${cx}" cy="${y-30*s}" r="${60*s}" fill="url(#glow)"/><ellipse cx="${cx}" cy="${y-1*s}" rx="${12*s}" ry="${4*s}" fill="#b8913a"/><rect x="${cx-2*s}" y="${y-30*s}" width="${4*s}" height="${30*s}" fill="#b8913a"/><path d="M${cx-18*s} ${y-26*s}a18 12 0 0 1 ${36*s} 0z" fill="#3f7a35"/>`}
+function prop(c){const sk='#fff0e6',OL='#4a3026';let s='';
+  if(c.st==='focus')s=`<path d="M-26-11h30l-3 10h-30z" fill="#fbf6ea" stroke="#d8c9a8" stroke-width="1"/><path class="ink" d="M-22-7q4-3 7 0t7 0t7 0" stroke="#222" stroke-width="1.4" fill="none"/><rect x="14" y="-8" width="13" height="7" rx="2" fill="#2b2b2b"/><ellipse cx="20.5" cy="-6" rx="4" ry="1.8" fill="#111"/><ellipse cx="-20" cy="-2" rx="5.5" ry="5" fill="${sk}" stroke="${OL}" stroke-width="1.2"/>
+    <g class="brush"><path d="M8-34L1-6" stroke="#8a5a3a" stroke-width="2.4" stroke-linecap="round"/><path d="M1-6l-1.2 4" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="6" cy="-20" rx="5.5" ry="5" fill="${sk}" stroke="${OL}" stroke-width="1.2"/></g>`;
+  else if(c.st==='read')s=`<path d="M-24-3L0 1L24-3L24-17L0-13L-24-17Z" fill="#fffdf6" stroke="#c9b28a" stroke-width="1.5"/><path d="M-20-12l16 3M-20-8l16 3M20-12l-16 3M20-8l-16 3" stroke="#c8bfa8" stroke-width="1"/><path class="page" d="M0-13L23-16.6L23-2.6L0 1Z" fill="#fff8e8" stroke="#c9b28a" stroke-width="1"/><path d="M0 1V-13" stroke="#c9b28a" stroke-width="1.5"/><ellipse cx="-24" cy="-4" rx="5.5" ry="5" fill="${sk}" stroke="${OL}" stroke-width="1.2"/><ellipse cx="24" cy="-4" rx="5.5" ry="5" fill="${sk}" stroke="${OL}" stroke-width="1.2"/>`;
+  else s=`<path d="M12-12h16l-2 11h-12z" fill="#f4f0e4" stroke="#5f8f80" stroke-width="1.4"/><ellipse cx="20" cy="-12" rx="8" ry="2" fill="#c9a24a"/><g class="steam"><path d="M17-16q-4-6 0-11t0-9"/><path d="M23-17q4-6 0-11"/></g><ellipse cx="-16" cy="-2" rx="5.5" ry="5" fill="${sk}" stroke="${OL}" stroke-width="1.2"/><ellipse cx="11" cy="-5" rx="5.5" ry="5" fill="${sk}" stroke="${OL}" stroke-width="1.2"/>`;
+  return s}
+const chairSvg=pl=>pl==='library'?`<path d="M-30-46Q-30-62 0-62Q30-62 30-46" class="mchair" stroke-width="6" stroke-linecap="round"/><rect x="-7" y="-60" width="14" height="46" rx="3" class="rosew3"/><rect x="-29" y="-48" width="5" height="48" class="rosew2"/><rect x="24" y="-48" width="5" height="48" class="rosew2"/><rect x="-31" y="-14" width="62" height="8" rx="2" class="rosew"/><rect x="-30" y="-80" width="60" height="80" fill="transparent"/>`
+  :`<rect x="-32" y="-16" width="64" height="16" rx="8" class="${pl==='cafe'?'cush':'cush2'}"/><path d="M-26-8H26" class="cushl" stroke-width="1.5"/><circle cx="-30" cy="-2" r="2.4" fill="#e8c26a"/><circle cx="30" cy="-2" r="2.4" fill="#e8c26a"/><rect x="-30" y="-80" width="60" height="80" fill="transparent"/>`;
+function tableSvg(pl,cx,y,s){const S=v=>(v*s).toFixed(1);
+  if(pl==='library')return `<rect x="${cx-190*s}" y="${y}" width="${S(12)}" height="${S(70)}" class="rosew2"/><rect x="${cx+178*s}" y="${y}" width="${S(12)}" height="${S(70)}" class="rosew2"/><rect x="${cx-200*s}" y="${y+12*s}" width="${S(400)}" height="${S(18)}" class="rosew2"/>
+  <path d="M${cx-216*s} ${y-10*s}q4 ${S(8)} ${S(12)} ${S(8)}H${cx+204*s}q8 0 ${S(12)} ${S(-8)}v${S(16)}H${cx-216*s}z" class="rosew"/>
+  <circle cx="${cx}" cy="${y-30*s}" r="${S(60)}" fill="url(#glow)"/><ellipse cx="${cx}" cy="${y-1*s}" rx="${S(11)}" ry="${S(3.5)}" fill="#b8913a"/><rect x="${cx-3*s}" y="${y-24*s}" width="${S(6)}" height="${S(22)}" fill="#f6eedb"/><ellipse class="flame" cx="${cx}" cy="${y-30*s}" rx="${S(3.2)}" ry="${S(6)}"/>`;
+  const top=pl==='cafe'?'lacq':'rosew',leg=pl==='cafe'?'lacq2':'rosew2';
+  let o=`<rect x="${cx-194*s}" y="${y+8*s}" width="${S(10)}" height="${S(30)}" class="${leg}"/><rect x="${cx+184*s}" y="${y+8*s}" width="${S(10)}" height="${S(30)}" class="${leg}"/><rect x="${cx-206*s}" y="${y-2*s}" width="${S(412)}" height="${S(13)}" rx="${S(3)}" class="${top}"/><path d="M${cx-204*s} ${y+8*s}H${cx+204*s}" stroke="#d6b25e" stroke-width="${S(1.5)}"/>`;
+  if(pl==='cafe'){const pot=`<g transform="translate(${cx} ${y}) scale(${s})"><ellipse cy="-13" rx="15" ry="12" fill="#cfe3db" stroke="#5f8f80" stroke-width="1.5"/><path d="M13-15q12-2 13-14" stroke="#5f8f80" stroke-width="4" fill="none"/><path d="M-14-20q-11 0-9 12" stroke="#5f8f80" stroke-width="3" fill="none"/><ellipse cy="-25" rx="8" ry="3" fill="#cfe3db" stroke="#5f8f80"/><circle cy="-29" r="2.6" fill="#5f8f80"/><g class="steam"><path d="M26-32q-5-8 0-14t0-12"/><path d="M30-34q5-8 0-14"/></g></g>`;
+    o+=pot+[-48,48].map(d=>`<g transform="translate(${cx+d*s} ${y}) scale(${s})"><path d="M-7-8h14l-2 8h-10z" fill="#f4f0e4" stroke="#5f8f80" stroke-width="1.2"/><ellipse cy="-8" rx="7" ry="2" fill="#c9a24a"/><g class="steam"><path d="M-2-12q-4-6 0-11t0-9"/><path d="M3-13q4-6 0-11"/></g></g>`).join('')+`<g transform="translate(${cx+88*s} ${y}) scale(${s})"><ellipse rx="14" ry="3" fill="#fff"/><circle cx="-5" cy="-4" r="5" fill="#d99a4a"/><circle cx="5" cy="-4" r="5" fill="#e8b25e"/></g>`}
+  else o+=`<g transform="translate(${cx} ${y}) scale(${s})"><rect x="-22" y="-8" width="44" height="7" fill="#2f4a6d"/><rect x="-20" y="-15" width="40" height="7" fill="#8a2a22"/><rect x="-18" y="-21" width="36" height="6" fill="#c9a24a"/><path d="M40 0q-6-10 0-18h8q6 8 0 18z" fill="#e8efe9" stroke="#5f8f80"/><path d="M44-18q-2-14 8-22M44-24l-6-8" stroke="#4a2a20" stroke-width="1.5" fill="none"/><circle cx="52" cy="-40" r="2.6" fill="#f4a9bd"/><circle cx="38" cy="-32" r="2.2" fill="#f4a9bd"/></g>`;
+  return o}
 function wrapText(t,n){const out=[];let l='';t.split(/\s+/).forEach(w=>{while(w.length>n){if(l){out.push(l);l=''}out.push(w.slice(0,n));w=w.slice(n)}if((l+' '+w).trim().length>n){out.push(l);l=w}else l=(l+' '+w).trim()});if(l)out.push(l);return out.slice(0,3)}
 function roomPeople(){const all=[{id:'me',me:true,c:{...clean(myState()),msg:ROOM.myMsg}}];
   if(ROOM.api)ROOM.peers.forEach(p=>{if(p.kind!=='viewer'||(p.isMe&&p.sameTab)||!p.presence||!p.presence.a)return;all.push({id:p.peer,me:false,guest:p.guest,c:clean(p.presence)})});
@@ -666,8 +699,8 @@ function roomPeople(){const all=[{id:'me',me:true,c:{...clean(myState()),msg:ROO
 function fixSeat(){if(!ROOM.api)return;const myId=ROOM.peers.find(p=>p.isMe&&p.sameTab)?.peer||'',taken=new Set();
   ROOM.peers.forEach(p=>{if(p.kind!=='viewer'||(p.isMe&&p.sameTab)||!p.presence?.a)return;const c=clean(p.presence);if(c.pl===prof.place&&c.seat>=0&&(c.seat!==prof.seat||p.peer<myId))taken.add(c.seat)});
   if(prof.seat<0||taken.has(prof.seat)){const free=SEATS.map((_,i)=>i).filter(i=>!taken.has(i));if(free.length){prof.seat=free[Math.floor(Math.random()*free.length)];saveProf()}}}
-function renderRoom(){const pl=prof.place;$('g-lib').style.display=pl==='library'?'':'none';$('g-cafe').style.display=pl==='cafe'?'':'none';
-  ['library','cafe'].forEach(k=>$('pl-'+k).classList.toggle('sel',k===pl));
+function renderRoom(){const pl=prof.place;$('g-lib').style.display=pl==='library'?'':'none';$('g-cafe').style.display=pl==='cafe'?'':'none';$('g-read').style.display=pl==='read'?'':'none';
+  ['library','cafe','read'].forEach(k=>$('pl-'+k).classList.toggle('sel',k===pl));
   const {all,here}=roomPeople(),bySeat={},now=Date.now();here.forEach(p=>bySeat[p.seat]=p);let o='';
   ROWS.forEach((r,ri)=>{
     SEATS.forEach((S,i)=>{if(S.row!==ri)return;const p=bySeat[i],tr=`transform="translate(${S.x} ${S.y}) scale(${S.s})"`;
@@ -675,23 +708,23 @@ function renderRoom(){const pl=prof.place;$('g-lib').style.display=pl==='library
       if(p)o+=`<g ${tr} pointer-events="none">${animal(p.c.a,p.c.c,p.c.st,p.c.h,p.c.x)}</g>`});
     r.cx.forEach(cx=>o+=tableSvg(pl,cx,r.y,r.s));
     SEATS.forEach((S,i)=>{if(S.row===ri&&bySeat[i])o+=`<g transform="translate(${S.x} ${S.y}) scale(${S.s})" pointer-events="none">${prop(bySeat[i].c)}</g>`})});
-  here.forEach(p=>{const S=SEATS[p.seat],top=-128-(p.seat%2&&bySeat[p.seat-1]?46:0),t1=p.c.n+(p.me?' (you)':''),t2=statText(p.c),w=Math.max(t1.length*8.6,t2.length*7.2)+24;
+  here.forEach(p=>{const S=SEATS[p.seat],top=-134-(p.seat%2&&bySeat[p.seat-1]?46:0),t1=p.c.n+(p.me?' (you)':''),t2=statText(p.c),w=Math.max(t1.length*8.6,t2.length*7.2)+24;
     o+=`<g transform="translate(${S.x} ${S.y+top*S.s}) scale(${S.s})" pointer-events="none" class="${p.me?'me':''}"><rect x="${-w/2}" y="-42" width="${w}" height="40" rx="13" class="pill${p.me?' me':''}"/><text class="lbl" y="-24">${esc(t1)}</text><text class="lbl2" y="-9">${esc(t2)}</text>`;
     if(p.c.msg&&(ROOM.bub[p.id]||0)>now){const L=wrapText(p.c.msg.t,24),bw=Math.max(...L.map(l=>l.length))*7.4+24,bh=L.length*17+14;
       o+=`<rect x="${-bw/2}" y="${-50-bh}" width="${bw}" height="${bh}" rx="12" fill="#fffef6" stroke="#cfe0b8"/><path d="M-6 ${-51}l6 7 6-7z" fill="#fffef6"/>${L.map((l,k)=>`<text class="btext" text-anchor="middle" y="${-50-bh+20+k*17}">${esc(l)}</text>`).join('')}`}
     o+='</g>'});
   $('rlayer').innerHTML=o;
-  const st=!ROOM.api?'Couldn\'t reach the online room. Check your internet and refresh.':!ROOM.conn?'Connecting to the room…':`${here.length} ${here.length===1?'person':'people'} in the ${pl==='cafe'?'café':'library'} · ${all.length} online`;
+  const st=!ROOM.api?'Couldn\'t reach the online room. Check your internet and refresh.':!ROOM.conn?'Connecting to the room…':`${here.length} ${here.length===1?'person':'people'} in the ${PLN[pl]} · ${all.length} online`;
   $('rstat').textContent=st;
   const ago=t=>{const m=t?Math.max(0,Math.floor((now-t)/60000)):0;return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};$('rIn').textContent=ago(ROOM.t0);
-  const MED=['🥇','🥈','🥉'];$('rpeople').innerHTML=[...all].sort((a,b)=>b.c.fm-a.c.fm).map((p,i)=>`<li><span class="em">${face(p.c.a,p.c.c,p.c.h,p.c.x)}</span><span><b>${p.c.fm&&i<3?MED[i]+' ':''}${esc(p.c.n)}${p.me?' (you)':''}</b><small>${esc(statText(p.c))}${p.c.task?' · '+esc(p.c.task):''} · ${p.c.pl==='cafe'?'Café':'Library'} · here ${ago(p.c.since)}${p.guest?' · guest':''}</small></span><span class="fm">${p.c.fm} min</span></li>`).join('')}
+  const MED=['🥇','🥈','🥉'];$('rpeople').innerHTML=[...all].sort((a,b)=>b.c.fm-a.c.fm).map((p,i)=>`<li><span class="em">${face(p.c.a,p.c.c,p.c.h,p.c.x)}</span><span><b>${p.c.fm&&i<3?MED[i]+' ':''}${esc(p.c.n)}${p.me?' (you)':''}</b><small>${esc(statText(p.c))}${p.c.task?' · '+esc(p.c.task):''} · ${PLN[p.c.pl][0].toUpperCase()+PLN[p.c.pl].slice(1)} · here ${ago(p.c.since)}${p.guest?' · guest':''}</small></span><span class="fm">${p.c.fm} min</span></li>`).join('')}
 function feedAdd(n,t,cls){ROOM.feed.push({n,t,cls});if(ROOM.feed.length>80)ROOM.feed.shift();
   const f=$('rfeed');f.innerHTML=ROOM.feed.map(x=>x.cls==='sys'?`<li class="sys">${esc(x.t)}</li>`:`<li><b>${esc(x.n)}:</b> ${esc(x.t)}</li>`).join('');f.scrollTop=f.scrollHeight}
 function fx(id,e){const {here}=roomPeople(),p=here.find(q=>q.id===id);if(!p)return;const S=SEATS[p.seat],t=document.createElementNS('http://www.w3.org/2000/svg','text');
   t.setAttribute('x',S.x+20*S.s);t.setAttribute('y',S.y-95*S.s);t.setAttribute('class','float');t.textContent=e;$('rfx').appendChild(t);setTimeout(()=>t.remove(),3300)}
 function observe(ch){const now=Date.now();
   ch.peers.forEach(p=>{if(p.kind!=='viewer'||(p.isMe&&p.sameTab)||!p.presence?.a)return;const c=clean(p.presence),id=p.peer;
-    if(!ROOM.known.has(id)){ROOM.known.add(id);if(now-ROOM.t0>3000)feedAdd('',`${c.n} ${ANIM[c.a].em} joined the ${c.pl==='cafe'?'café':'library'}`,'sys')}
+    if(!ROOM.known.has(id)){ROOM.known.add(id);if(now-ROOM.t0>3000)feedAdd('',`${c.n} ${ANIM[c.a].em} joined the ${PLN[c.pl]}`,'sys')}
     const mk=c.msg?c.msg.at:0;if(!(id in ROOM.sm)){ROOM.sm[id]=mk;if(c.msg)feedAdd(c.n,c.msg.t)}else if(mk&&mk!==ROOM.sm[id]){ROOM.sm[id]=mk;feedAdd(c.n,c.msg.t);ROOM.bub[id]=now+9000}
     const rk=c.react?c.react.at:0;if(!(id in ROOM.sr))ROOM.sr[id]=rk;else if(rk&&rk!==ROOM.sr[id]){ROOM.sr[id]=rk;if(c.pl===prof.place)fx(id,c.react.e)}});
   ch.left.forEach(p=>{if(p.kind==='viewer'&&!(p.isMe&&p.sameTab)&&p.presence?.a&&ROOM.known.has(p.peer)){ROOM.known.delete(p.peer);feedAdd('',`${clean(p.presence).n} left`,'sys')}})}
@@ -716,10 +749,15 @@ $('rlayer').addEventListener('keydown',e=>{const g=e.target.closest('.seat.free'
 $('rchat').onsubmit=e=>{e.preventDefault();const t=$('rmsg').value.trim().slice(0,140);if(!t)return;ROOM.myMsg={t,at:Date.now()};ROOM.api?.presence({msg:ROOM.myMsg}).catch(()=>{});
   feedAdd(prof.n+' (you)',t);ROOM.bub.me=Date.now()+9000;$('rmsg').value='';renderRoom()};
 $('rreact').onclick=e=>{const b=e.target.closest('button');if(!b)return;ROOM.api?.presence({react:{e:b.dataset.e,at:Date.now()}}).catch(()=>{});fx('me',b.dataset.e)};
-{let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280,C=['#6f9b45','#c9774f','#e9a23b','#5b8fd1','#9b7ad1','#d9c3a0','#8a5a3a','#3f6f5a','#b55a5a'];let b='';
-  [[30,302],[698,970]].forEach(([x0,x1])=>[140,248,356,462].forEach(by=>{let x=x0;while(x<x1-12){const w=10+rnd()*12,h=58+rnd()*30;if(rnd()<.07){x+=16;continue}b+=`<rect x="${x.toFixed(1)}" y="${(by-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${C[Math.floor(rnd()*C.length)]}"/>`;x+=w+1.5}b+=`<rect x="${x0-12}" y="${by}" width="${x1-x0+24}" height="10" class="wood"/>`}));
+{let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280,C=['#2f4a6d','#8a2a22','#c9a24a','#3f6f5a','#6b4a8a','#a8642a','#2b3a4a','#7a3a3a'],pick=()=>C[Math.floor(rnd()*C.length)];let b='';
+  [[34,308],[692,966]].forEach(([x0,x1])=>[150,258,366].forEach(by=>{b+=`<rect x="${x0}" y="${by}" width="${x1-x0}" height="9" class="rosew"/>`;let x=x0+8;
+    while(x<x1-50){const k=rnd();
+      if(k<.35){const n=3+Math.floor(rnd()*4),w=44+rnd()*12;for(let i=0;i<n;i++)b+=`<rect x="${(x+rnd()*4).toFixed(1)}" y="${by-8*(i+1)}" width="${w.toFixed(1)}" height="7" rx="1" fill="${pick()}"/><rect x="${(x+5).toFixed(1)}" y="${by-8*(i+1)+1}" width="6" height="5" fill="#f1e6cf" opacity=".85"/>`;x+=w+12}
+      else if(k<.6){for(let i=0;i<3;i++)b+=`<circle cx="${x+9+i*17}" cy="${by-9}" r="8" fill="#efe3c6" stroke="#9a7a4a" stroke-width="2"/><circle cx="${x+9+i*17}" cy="${by-9}" r="2.5" fill="${pick()}"/>`;b+=`<circle cx="${x+18}" cy="${by-24}" r="8" fill="#efe3c6" stroke="#9a7a4a" stroke-width="2"/><circle cx="${x+18}" cy="${by-24}" r="2.5" fill="#8a2a22"/>`;x+=58}
+      else if(k<.75){b+=`<path d="M${x+6} ${by}q-9-14 0-26v-8h12v8q9 12 0 26z" fill="#e8efe9" stroke="#5f8f80" stroke-width="1.5"/><path d="M${x+9} ${by-22}q5 8 0 15" stroke="#3d6a8a" stroke-width="1.6" fill="none"/>`;x+=34}
+      else{for(let i=0;i<5;i++){const h=56+rnd()*26;b+=`<rect x="${x}" y="${(by-h).toFixed(1)}" width="11" height="${h.toFixed(1)}" fill="${pick()}"/><rect x="${x+3}" y="${(by-h+8).toFixed(1)}" width="5" height="16" fill="#f1e6cf" opacity=".8"/>`;x+=12}x+=10}}}));
   $('books').innerHTML=b;
-  let l='<path d="M0 30Q250 80 500 30T1000 30" stroke="#5a4636" fill="none" stroke-width="2"/>';for(let x=40;x<1000;x+=70){const t=(x%500)/500,y=30+100*t*(1-t)*(x<500?1:-1);l+=`<circle cx="${x}" cy="${y+6}" r="14" fill="url(#glow)"/><circle cx="${x}" cy="${y+6}" r="5" fill="#ffd98a"/>`}$('lights').innerHTML=l}
+  let l='<path d="M330 36Q500 70 680 36" class="lat" stroke-width="2"/>';[380,450,550,620].forEach((x,i)=>{const y=36+34*Math.sin(Math.PI*(x-330)/350);l+=`<g class="lan" style="transform-origin:${x}px ${y.toFixed(0)}px;animation-delay:${-i*.7}s"><circle cx="${x}" cy="${(y+24).toFixed(0)}" r="22" fill="url(#glow)"/><rect x="${x-7}" y="${(y+6).toFixed(0)}" width="14" height="4" fill="#c9a24a"/><ellipse cx="${x}" cy="${(y+22).toFixed(0)}" rx="13" ry="12" fill="#c8372d"/><path d="M${x} ${(y+10).toFixed(0)}v24M${x-6} ${(y+12).toFixed(0)}q-4 10 0 20M${x+6} ${(y+12).toFixed(0)}q4 10 0 20" stroke="#9a2a22" stroke-width="1.2" fill="none"/><path d="M${x} ${(y+34).toFixed(0)}v10" stroke="#c9a24a" stroke-width="2"/></g>`});$('lights').innerHTML=l}
 drawControls();
 $('rgo').onclick=()=>$('go').click();$('rreset').onclick=()=>$('reset').click();$('rskip').onclick=()=>$('skip').click();
 $('rtask').value=$('task').value;$('rtask').oninput=()=>{$('task').value=$('rtask').value};$('task').addEventListener('input',()=>{$('rtask').value=$('task').value});$('rtask').onchange=()=>syncRoom();
