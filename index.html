@@ -671,7 +671,7 @@ function renderRoom(){const pl=prof.place;$('g-lib').style.display=pl==='library
       o+=`<rect x="${-bw/2}" y="${-50-bh}" width="${bw}" height="${bh}" rx="12" fill="#fffef6" stroke="#cfe0b8"/><path d="M-6 ${-51}l6 7 6-7z" fill="#fffef6"/>${L.map((l,k)=>`<text class="btext" text-anchor="middle" y="${-50-bh+20+k*17}">${esc(l)}</text>`).join('')}`}
     o+='</g>'});
   $('rlayer').innerHTML=o;
-  const st=!ROOM.api?'Solo mode: the online room isn\'t connected in this version yet.':!ROOM.conn?'Connecting to the room…':`${here.length} ${here.length===1?'person':'people'} in the ${pl==='cafe'?'café':'library'} · ${all.length} online`;
+  const st=!ROOM.api?'Couldn\'t reach the online room. Check your internet and refresh.':!ROOM.conn?'Connecting to the room…':`${here.length} ${here.length===1?'person':'people'} in the ${pl==='cafe'?'café':'library'} · ${all.length} online`;
   $('rstat').textContent=st;
   const ago=t=>{const m=t?Math.max(0,Math.floor((now-t)/60000)):0;return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};$('rIn').textContent=ago(ROOM.t0);
   const MED=['🥇','🥈','🥉'];$('rpeople').innerHTML=[...all].sort((a,b)=>b.c.fm-a.c.fm).map((p,i)=>`<li><span class="em">${face(p.c.a,p.c.c)}</span><span><b>${p.c.fm&&i<3?MED[i]+' ':''}${esc(p.c.n)}${p.me?' (you)':''}</b><small>${esc(statText(p.c))}${p.c.task?' · '+esc(p.c.task):''} · ${p.c.pl==='cafe'?'Café':'Library'} · here ${ago(p.c.since)}${p.guest?' · guest':''}</small></span><span class="fm">${p.c.fm} min</span></li>`).join('')}
@@ -709,7 +709,21 @@ $('rreact').onclick=e=>{const b=e.target.closest('button');if(!b)return;ROOM.api
 drawControls();
 $('rgo').onclick=()=>$('go').click();$('rreset').onclick=()=>$('reset').click();$('rskip').onclick=()=>$('skip').click();
 $('rtask').value=$('task').value;$('rtask').oninput=()=>{$('task').value=$('rtask').value};$('task').addEventListener('input',()=>{$('rtask').value=$('task').value});$('rtask').onchange=()=>syncRoom();
-(async()=>{try{const r=await window.claude?.use?.('room');if(!r){renderRoom();return}ROOM.api=r;
+/* live room on GitHub Pages: peer-to-peer with Trystero (no server or keys needed) */
+async function p2pRoom(){
+  const {joinRoom}=await import('https://cdn.jsdelivr.net/npm/trystero@0.27.0/+esm');
+  const room=joinRoom({appId:'ruirui30-study-buddy'},'study-room-v1');
+  const st=room.makeUserState('p',null,{maxBytes:4096});
+  let self=null,cur={},peersCb=()=>{},prev=new Map();
+  const list=()=>{const users=room.getUsers(),all=st.getAll();
+    return Object.entries(all).filter(([id,v])=>v&&typeof v==='object'&&(id===self?.userId||users[id])).map(([id,v])=>({peer:id,kind:'viewer',isMe:id===self?.userId,sameTab:id===self?.userId,presence:v}))};
+  const emit=()=>{const peers=list(),ids=new Set(peers.map(p=>p.peer)),left=[...prev.values()].filter(p=>!ids.has(p.peer));prev=new Map(peers.map(p=>[p.peer,p]));peersCb({peers,left})};
+  st.onChange(()=>emit());room.onUserJoin(()=>emit());room.onUserLeave(()=>emit());
+  room.getSelf().then(s=>{self=s;emit()}).catch(()=>{});
+  return {presence:async patch=>{cur={...cur,...patch};await st.set(cur)},
+    onPeers:fn=>{peersCb=fn;emit()},
+    onConnection:fn=>{fn(false);let done=false;const ok=()=>{if(!done){done=true;fn(true)}};room.ready?.then(ok,ok);setTimeout(ok,6000)}}}
+(async()=>{try{const r=(await window.claude?.use?.('room'))||await p2pRoom().catch(()=>null);if(!r){renderRoom();return}ROOM.api=r;
   r.onConnection(c=>{ROOM.conn=c;if(c)syncRoom(true);else renderRoom()},()=>{ROOM.api=null;renderRoom()});
   r.onPeers(ch=>{ROOM.peers=ch.peers;observe(ch);const before=prof.seat;fixSeat();if(prof.seat!==before)syncRoom(true);else renderRoom()},()=>{});
   syncRoom(true)}catch(e){renderRoom()}})();
