@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Focus, habits and reading</title>
-<meta name="claude:search" content="A cosy study companion app with a focus timer, a daily habit tracker and a reading log, set over a hand-drawn green countryside with a giant tree, rolling hills and drifting clouds. A cute panda reacts as you study, reads along during focus and naps on breaks, and a built-in radio plays generated lofi beats or calm classical guitar. Matcha green, cream and soft painterly colours. Also known as a pomodoro timer, habit tracker, book log or study buddy.">
+<meta name="claude:search" content="A cosy study companion app with a focus timer, a daily habit tracker and a reading log, set over a hand-drawn green countryside with a giant tree, rolling hills and drifting clouds. A cute panda reacts as you study, reads along during focus and naps on breaks, and a built-in radio plays generated lofi beats or calm classical guitar, or your own Spotify playlist. Matcha green, cream and soft painterly colours. Also known as a pomodoro timer, habit tracker, book log or study buddy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -286,18 +286,33 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
 .eq{display:inline-flex;gap:2px;align-items:end;height:14px}.eq i{width:3px;background:var(--matcha);height:4px;border-radius:2px}
 #radio.playing .eq i{animation:eq .8s ease-in-out infinite alternate}#radio.playing .eq i:nth-child(2){animation-delay:.2s}#radio.playing .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{to{height:14px}}
-.tracks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:10px 0 8px}
-.tracks button{font-size:14px;padding:0 10px;line-height:1.2}.tracks button.sel{background:var(--matcha);color:#fff}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+.tracks button{font-size:14px;padding:0 6px;line-height:1.2}.tracks button.sel{background:var(--matcha);color:#fff}
 #radio .row{flex-wrap:nowrap}#vol{min-height:auto;padding:0;accent-color:var(--matcha)}
 #radio label.a{font-size:13px;color:var(--soft);display:flex;gap:6px;align-items:center;margin-top:6px}
 #auto{width:auto;min-height:auto;accent-color:var(--matcha)}
+#spot{display:none}#radio.sp #spot{display:block}#radio.sp .row,#radio.sp label.a,#radio.sp .eq{display:none}
+#spframe iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-bottom:8px}body.inroom #spframe iframe{width:280px}
+#spform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}#spform[hidden],#spsaved[hidden],#spchange[hidden]{display:none}
+#spsaved{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#spsaved button{font-size:13px;min-height:36px;padding:0 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#spsaved button.sel{background:var(--matcha);color:#fff}
+#spot small{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--soft);margin-top:6px}#spot small a,.lnk{color:var(--matcha-d);font-weight:700}
+.lnk{all:unset;cursor:pointer;text-decoration:underline}
+.spopen{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;background:#1db954;color:#0b2a14!important;text-decoration:none;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){#spframe iframe{height:80px}#spot #sphint{display:none}}
 @media(max-width:560px){#radio{width:calc(100vw - 130px);padding:10px 12px}#radio h3{font-size:14px}.tracks{margin:6px 0}.lg,#radio label.a{display:none}}
 </style>
 <aside id="radio" aria-label="Study music">
   <h3><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="rtitle">Study radio</span></h3>
-  <div class="tracks"><button id="t-lofi" data-t="lofi">Lofi<span class="lg"> café</span></button><button id="t-guitar" data-t="guitar">Guitar<span class="lg"> (classical)</span></button></div>
+  <div class="tracks"><button id="t-lofi" data-t="lofi">Lofi<span class="lg"> café</span></button><button id="t-guitar" data-t="guitar">Guitar<span class="lg"> (classical)</span></button><button id="t-spotify" data-t="spotify">Spotify</button></div>
   <div class="row"><button class="pri" id="mplay" aria-label="Play music" style="min-width:76px">Play</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="Volume"></div>
   <label class="a"><input type="checkbox" id="auto" checked> Play music when a focus session starts</label>
+  <div id="spot">
+    <div id="spframe"></div>
+    <form id="spform"><input id="spurl" placeholder="Paste a Spotify link" aria-label="Spotify playlist, album or song link" autocomplete="off"><button class="pri">Load</button></form>
+    <div id="spsaved" aria-label="Your Spotify picks"></div>
+    <small><button type="button" id="spchange" class="lnk">Change music</button><a href="https://open.spotify.com/search" target="_blank" rel="noopener">Find playlists on Spotify</a></small>
+    <small id="sphint">In Spotify, tap Share, then Copy link, and paste it here. Sign in to Spotify in this browser to hear full songs; otherwise it plays short previews.</small>
+  </div>
 </aside>
 
 <style>
@@ -441,7 +456,7 @@ function gtrStep(t,s){const bar=Math.floor(s/9)%8,st=s%9,beat=Math.floor(st/3),s
   if(sub===0)guitar(t+.004,mel[beat],.42);else guitar(t,arp[sub-1],.2+Math.random()*.05)}
 function schedule(){const ac=mus.ac,dur=mus.track==='lofi'?60/76/4:60/64/3;
   while(mus.next<ac.currentTime+.25){(mus.track==='lofi'?lofiStep:gtrStep)(mus.next,mus.step);mus.step++;mus.next+=dur}}
-function startMusic(){try{const ac=initAudio();ac.resume();mus.on=true;mus.step=0;mus.next=ac.currentTime+.08;
+function startMusic(){if(mus.track==='spotify'){drawRadio();return}try{const ac=initAudio();ac.resume();mus.on=true;mus.step=0;mus.next=ac.currentTime+.08;
   if(mus.track==='lofi'){const c=ac.createBufferSource();c.buffer=mus.crkBuf;c.loop=true;const g=ac.createGain();g.gain.value=.5;c.connect(g).connect(mus.out);c.start();mus.crk=c}
   clearInterval(mus.timer);mus.timer=setInterval(schedule,40);schedule()}catch(e){say("Sorry, music can't play in this browser.")}drawRadio()}
 function stopMusic(){mus.on=false;clearInterval(mus.timer);try{mus.crk?.stop()}catch(e){}mus.crk=null;
@@ -449,10 +464,35 @@ function stopMusic(){mus.on=false;clearInterval(mus.timer);try{mus.crk?.stop()}c
     const rvOut=mus.ac.createGain();setTimeout(()=>{try{o.disconnect()}catch(e){}},900);mus.out=nb;
     const rv=mus.ac.createConvolver();rv.buffer=mus.rv.buffer;const wet=mus.ac.createGain();wet.gain.value=.32;rv.connect(wet).connect(nb);mus.rv=rv;const dry=mus.ac.createGain();dry.connect(nb);dry.connect(rv);mus.bus=dry}
   drawRadio()}
-function drawRadio(){$('radio').classList.toggle('playing',mus.on);$('mplay').textContent=mus.on?'Pause':'Play';$('mplay').setAttribute('aria-label',mus.on?'Pause music':'Play music');
-  ['lofi','guitar'].forEach(k=>$('t-'+k).classList.toggle('sel',mus.track===k));$('rtitle').textContent=mus.on?(mus.track==='lofi'?'Now playing · lofi café':'Now playing · classical guitar'):'Study radio'}
+function drawRadio(){const sp=mus.track==='spotify';$('radio').classList.toggle('playing',mus.on);$('radio').classList.toggle('sp',sp);$('mplay').textContent=mus.on?'Pause':'Play';$('mplay').setAttribute('aria-label',mus.on?'Pause music':'Play music');
+  ['lofi','guitar','spotify'].forEach(k=>$('t-'+k).classList.toggle('sel',mus.track===k));$('rtitle').textContent=sp?'Your Spotify music':mus.on?(mus.track==='lofi'?'Now playing · lofi café':'Now playing · classical guitar'):'Study radio'}
 $('mplay').onclick=()=>{mus.on?stopMusic():(startMusic(),say(mus.track==='lofi'?"Ooh, lofi vibes ☕":"Ahh, soft guitar… perfect for reading 📖"))};
-document.querySelectorAll('.tracks button').forEach(b=>b.onclick=()=>{mus.track=b.dataset.t;try{localStorage.setItem('fhr-track',mus.track)}catch(e){}if(mus.on){stopMusic();startMusic()}else drawRadio()});
+document.querySelectorAll('.tracks button').forEach(b=>b.onclick=()=>{mus.track=b.dataset.t;try{localStorage.setItem('fhr-track',mus.track)}catch(e){}if(mus.on){stopMusic();startMusic()}else drawRadio();if(mus.track==='spotify'){drawSpot();say(spot.cur?"Press play on Spotify 🎧":"Paste a Spotify link and I'll put it on 🎧")}});
+
+/* ---------- Spotify: pick your own playlist, album or song ---------- */
+const SP_EMBED=true,SP_RE=/(playlist|album|track|artist|episode|show)[\/:]([A-Za-z0-9]{22})/;
+let spot={cur:null,saved:[]},spEdit=false;
+try{const o=JSON.parse(localStorage.getItem('fhr-spot')||'null');if(o&&Array.isArray(o.saved))spot=o}catch(e){}
+const saveSpot=()=>{try{localStorage.setItem('fhr-spot',JSON.stringify(spot))}catch(e){}};
+const spLink=s=>`https://open.spotify.com/${s.type}/${s.id}`;
+const spLabel=(s,i)=>s.name||(s.type[0].toUpperCase()+s.type.slice(1)+(i>=0?' '+(i+1):''));
+function drawSpot(){const c=spot.cur,form=!c||spEdit,f=$('spframe');
+  $('spform').hidden=!form;$('spchange').hidden=form;
+  $('spsaved').hidden=!form||!spot.saved.length;
+  $('spsaved').innerHTML=spot.saved.map((s,i)=>`<button type="button" data-i="${i}" class="${c&&c.id===s.id?'sel':''}">${esc(spLabel(s,i))}</button>`).join('');
+  if(!c){f.innerHTML='';delete f.dataset.src;return}
+  if(SP_EMBED){const src=`https://open.spotify.com/embed/${c.type}/${c.id}?utm_source=generator`;
+    if(f.dataset.src!==src){f.dataset.src=src;f.innerHTML=`<iframe title="Spotify player" src="${src}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`}}
+  else f.innerHTML=`<a class="spopen" href="${spLink(c)}" target="_blank" rel="noopener">▶ Open ${esc(spLabel(c,spot.saved.findIndex(x=>x.id===c.id)))} in Spotify</a>`}
+$('spform').onsubmit=async e=>{e.preventDefault();const m=$('spurl').value.match(SP_RE);
+  if(!m){say("Hmm, that isn't a Spotify link. In Spotify, tap Share, then Copy link 🎧");return}
+  const old=spot.saved.find(x=>x.id===m[2]),s=old||{type:m[1],id:m[2]};$('spurl').value='';
+  spot.saved=[s,...spot.saved.filter(x=>x.id!==s.id)].slice(0,6);spot.cur=s;spEdit=false;saveSpot();drawSpot();
+  say(SP_EMBED?"Got it! Press play on the Spotify player 🎶":"Saved! Tap the green button to open it in Spotify 🎶");
+  if(SP_EMBED&&!s.name)try{const r=await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(spLink(s))),j=await r.json();if(j&&j.title){s.name=String(j.title).slice(0,40);saveSpot();drawSpot()}}catch(e){}};
+$('spsaved').onclick=e=>{const b=e.target.closest('button');if(!b)return;spot.cur=spot.saved[+b.dataset.i];spEdit=false;saveSpot();drawSpot()};
+$('spchange').onclick=()=>{spEdit=true;drawSpot();$('spurl').focus()};
+drawSpot();
 $('vol').oninput=()=>{if(mus.out)mus.out.gain.setTargetAtTime($('vol').value/100*.8,mus.ac.currentTime,.05)};
 drawRadio();
 
