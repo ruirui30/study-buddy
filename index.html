@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Focus, habits and reading</title>
-<meta name="claude:search" content="A cosy study companion app with a focus timer, a daily habit tracker and a reading log, set over a hand-drawn green countryside with a giant tree, rolling hills and drifting clouds. A cute panda reacts as you study, reads along during focus and naps on breaks, and a built-in radio plays generated lofi beats or calm classical guitar, or your own Spotify playlist. Matcha green, cream and soft painterly colours. Also known as a pomodoro timer, habit tracker, book log or study buddy.">
+<meta name="claude:search" content="A cosy study companion app with a focus timer, a daily habit tracker and a reading log, set over a dreamy, ethereal pastel countryside with a glowing tree, misty hills, light rays and floating sparkles. Sora, a cute anime-style study buddy, reacts as you study, reads along during focus and naps on breaks, and a built-in radio plays generated lofi beats or calm classical guitar, or your own Spotify playlist. Matcha green, cream and soft painterly colours. Also known as a pomodoro timer, habit tracker, book log or study buddy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--ink:light-dark(#24341d,#eef3e4);--soft:light-dark(#5f7052,#b5c4a6);--panel:light-dark(rgba(251,249,238,.84),rgba(24,36,28,.84));--line:light-dark(#dfe6cf,#34493a);--matcha:light-dark(#6f9b45,#8fbd62);--matcha-d:light-dark(#4f7a2c,#a9d47b);--leaf:light-dark(#e6f0d3,#2b4231);--peach:#f0a868;--sky1:light-dark(#9fd3ea,#16233f);--sky2:light-dark(#f3f0d8,#3d4b5e);--cloud:light-dark(#fffef6,#4a5872);--hill1:light-dark(#8fb8a2,#24394a);--hill2:light-dark(#7fae55,#1f3a2a);--hill3:light-dark(#5e9440,#183022);--tree:light-dark(#3f7a35,#14301f);--tree2:light-dark(#5a9a45,#1d4128);--trunk:light-dark(#6b5038,#2f2519);--field:light-dark(#a8c96a,#2a4428);--field2:light-dark(#93bb58,#233a22)}
+:root{color-scheme:light dark;--ink:light-dark(#2f2c44,#eeedfa);--soft:light-dark(#6a6687,#b9b7dc);--panel:light-dark(rgba(255,252,252,.62),rgba(30,28,58,.62));--line:light-dark(#e4dff0,#3e3b66);--sky3:light-dark(#f4dcf0,#29265e);--glow:light-dark(#fff5e6,#c4e8ff);--star:light-dark(transparent,#fff);--matcha:light-dark(#6f9b45,#8fbd62);--matcha-d:light-dark(#4f7a2c,#a9d47b);--leaf:light-dark(#e8f1e0,#2f3763);--peach:#f0a868;--sky1:light-dark(#c9c2f0,#0e1030);--sky2:light-dark(#fff0e2,#3d3878);--cloud:light-dark(#ffffff,#6c6aa8);--hill1:light-dark(#c6d3ee,#2b2f62);--hill2:light-dark(#b4dac8,#23385e);--hill3:light-dark(#9bcaa9,#1d3350);--tree:light-dark(#86bca0,#1f4258);--tree2:light-dark(#bfe3c8,#2f6170);--trunk:light-dark(#a28e86,#2e2b48);--field:light-dark(#cdebc8,#233a50);--field2:light-dark(#b8dfb8,#1e3246)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:var(--sky2)}
@@ -18,9 +18,10 @@ button{cursor:pointer;min-height:44px;padding:0 18px;border:0;border-radius:999p
 button:hover{transform:translateY(-1px)}button.pri{background:var(--matcha);color:#fff}
 :root[data-theme=dark] button.pri{color:#13210f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{color:#13210f}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
-input,select,textarea{font-size:16px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:light-dark(#fff,#132018);width:100%}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:light-dark(#fff,#191a3c);width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.panel{background:var(--panel);border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(40,60,30,.15);backdrop-filter:blur(3px)}
+.panel{background:var(--panel);border-radius:24px;padding:24px;border:1px solid light-dark(rgba(255,255,255,.75),rgba(255,255,255,.1));box-shadow:0 12px 40px light-dark(rgba(120,100,180,.18),rgba(0,0,0,.4));backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15)}
+header h1{text-shadow:0 0 18px light-dark(rgba(255,255,255,.9),rgba(170,160,255,.45))!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -28,26 +29,43 @@ input,select,textarea{font-size:16px;min-height:44px;padding:8px 14px;border:2px
 
 <style>
 #scene{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
-.sky1{stop-color:var(--sky1)}.sky2{stop-color:var(--sky2)}.cl{fill:var(--cloud)}.h1{fill:var(--hill1)}.h2{fill:var(--hill2)}.h3{fill:var(--hill3)}.tr{fill:var(--tree)}.tr2{fill:var(--tree2)}.tk{fill:var(--trunk)}.fd{fill:var(--field)}.fd2{fill:var(--field2)}
+.sky1{stop-color:var(--sky1)}.sky2{stop-color:var(--sky2)}.sky3{stop-color:var(--sky3)}.gl{stop-color:var(--glow)}.cl{fill:var(--cloud)}.h1{fill:var(--hill1)}.h2{fill:var(--hill2)}.h3{fill:var(--hill3)}.tr{fill:var(--tree)}.tr2{fill:var(--tree2)}.tk{fill:var(--trunk)}.fd{fill:var(--field)}.fd2{fill:var(--field2)}
+.stars{fill:var(--star)}.stars circle:nth-child(3n){animation:twinkle 3s ease-in-out infinite alternate}.stars circle:nth-child(3n+1){animation:twinkle 4.5s ease-in-out infinite alternate-reverse}
+.ffly{fill:var(--glow)}.ffly circle{animation:twinkle 2.4s ease-in-out infinite alternate}.ffly circle:nth-child(2n){animation-duration:3.4s;animation-direction:alternate-reverse}
 .cloudA{animation:drift 90s linear infinite}.cloudB{animation:drift 140s linear infinite reverse}
 @keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(120px)}}
 .sway{transform-origin:1180px 640px;animation:sway 7s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(.6deg)}}
-.leafs i{position:fixed;top:-20px;width:14px;height:9px;border-radius:0 100% 0 100%;background:var(--matcha);opacity:.75;z-index:-1;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(-160px,110vh) rotate(540deg)}}
+.rays{animation:rays 9s ease-in-out infinite alternate}@keyframes rays{from{opacity:.45}to{opacity:1}}
+.mist{animation:mist 38s ease-in-out infinite alternate}.mist2{animation-duration:55s;animation-direction:alternate-reverse}@keyframes mist{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+.leafs i{position:fixed;bottom:-20px;width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px 3px var(--glow),0 0 22px 7px light-dark(rgba(255,190,225,.55),rgba(140,200,255,.5));z-index:-1;animation:rise linear infinite,twinkle 2.6s ease-in-out infinite alternate}
+.leafs i.p{bottom:auto;top:-20px;width:12px;height:8px;border-radius:0 100% 0 100%;background:light-dark(#f6c3d8,#cbbcff);box-shadow:0 0 10px light-dark(#fff,rgba(200,190,255,.6));opacity:.85;animation:fall linear infinite}
+@keyframes rise{to{transform:translate(140px,-115vh)}}@keyframes fall{to{transform:translate(-160px,110vh) rotate(540deg)}}
 </style>
 <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient></defs>
+  <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset=".55" class="sky3"/><stop offset="1" class="sky2"/></linearGradient>
+  <radialGradient id="sun"><stop offset="0" class="gl"/><stop offset=".2" class="gl" stop-opacity=".85"/><stop offset="1" class="gl" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="gl" stop-opacity=".75"/><stop offset="1" class="gl" stop-opacity="0"/></linearGradient>
+  <filter id="soft" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>
+  <filter id="soft2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
   <rect width="1600" height="900" fill="url(#sk)"/>
-  <g class="cloudA"><path class="cl" d="M180 250c-10-60 70-90 110-50 20-60 120-60 140 0 50-30 120 0 110 60 40 10 40 60 0 70H200c-50 0-60-70-20-80z"/><path class="cl" opacity=".8" d="M900 160c0-40 60-60 90-30 20-40 100-40 110 10 40-10 80 20 60 60H920c-40 0-50-30-20-40z"/></g>
-  <g class="cloudB"><path class="cl" opacity=".9" d="M560 330c-5-35 45-55 70-30 15-35 85-35 95 5 35-10 65 15 55 45H580c-35 0-40-15-20-20z"/><path class="cl" d="M1250 210c-10-50 60-80 100-45 25-55 120-50 135 10 50-15 100 20 80 70h-290c-45 0-55-30-25-35z"/></g>
-  <path class="h1" d="M0 560c180-90 360-110 560-60s380-90 600-70 330 70 440 40v430H0z"/>
-  <path class="h2" d="M0 640c220-70 420-60 640-10s420-40 640-30 240 40 320 20v280H0z"/>
+  <g class="stars"><circle cx="673" cy="87" r="2.2"/><circle cx="1343" cy="34" r="1"/><circle cx="1107" cy="58" r="1.8"/><circle cx="1203" cy="39" r="1.4"/><circle cx="86" cy="54" r="2.2"/><circle cx="866" cy="45" r="1.4"/><circle cx="195" cy="292" r="2.2"/><circle cx="131" cy="299" r="1"/><circle cx="467" cy="332" r="1"/><circle cx="1191" cy="309" r="2.2"/><circle cx="111" cy="123" r="1"/><circle cx="1150" cy="78" r="1.8"/><circle cx="868" cy="83" r="1"/><circle cx="1179" cy="167" r="1.4"/><circle cx="221" cy="307" r="1.4"/><circle cx="772" cy="59" r="1"/><circle cx="1165" cy="40" r="1.4"/><circle cx="1026" cy="358" r="2.2"/><circle cx="653" cy="248" r="2.2"/><circle cx="750" cy="163" r="1.4"/><circle cx="378" cy="367" r="1.4"/><circle cx="177" cy="304" r="1.8"/><circle cx="1085" cy="263" r="1.8"/><circle cx="1503" cy="239" r="1.8"/><circle cx="1257" cy="47" r="1"/><circle cx="1058" cy="224" r="1.4"/><circle cx="1560" cy="185" r="1.4"/><circle cx="1011" cy="225" r="1"/><circle cx="1378" cy="49" r="1.8"/><circle cx="706" cy="365" r="1.8"/><circle cx="1227" cy="264" r="2.2"/><circle cx="150" cy="57" r="1.8"/><circle cx="980" cy="366" r="1"/><circle cx="134" cy="384" r="1.8"/><circle cx="1335" cy="305" r="2.2"/><circle cx="592" cy="376" r="2.2"/><circle cx="1379" cy="187" r="1"/><circle cx="955" cy="191" r="1.4"/><circle cx="1261" cy="69" r="2.2"/><circle cx="130" cy="121" r="1.8"/></g>
+  <circle cx="430" cy="210" r="360" fill="url(#sun)"/>
+  <g class="rays" filter="url(#soft2)"><path d="M430 210L90 900H250Z" fill="url(#ray)" opacity=".55"/><path d="M430 210L400 900H540Z" fill="url(#ray)" opacity=".45"/><path d="M430 210L720 900H830Z" fill="url(#ray)" opacity=".4"/><path d="M430 210L1040 900H1120Z" fill="url(#ray)" opacity=".3"/></g>
+  <g class="cloudA" filter="url(#soft2)" opacity=".9"><path class="cl" d="M180 250c-10-60 70-90 110-50 20-60 120-60 140 0 50-30 120 0 110 60 40 10 40 60 0 70H200c-50 0-60-70-20-80z"/><path class="cl" opacity=".8" d="M900 160c0-40 60-60 90-30 20-40 100-40 110 10 40-10 80 20 60 60H920c-40 0-50-30-20-40z"/></g>
+  <g class="cloudB" filter="url(#soft2)" opacity=".85"><path class="cl" opacity=".9" d="M560 330c-5-35 45-55 70-30 15-35 85-35 95 5 35-10 65 15 55 45H580c-35 0-40-15-20-20z"/><path class="cl" d="M1250 210c-10-50 60-80 100-45 25-55 120-50 135 10 50-15 100 20 80 70h-290c-45 0-55-30-25-35z"/></g>
+  <path class="h1" opacity=".85" d="M0 560c180-90 360-110 560-60s380-90 600-70 330 70 440 40v430H0z"/>
+  <ellipse class="cl mist" cx="800" cy="590" rx="980" ry="46" opacity=".55" filter="url(#soft)"/>
+  <path class="h2" opacity=".92" d="M0 640c220-70 420-60 640-10s420-40 640-30 240 40 320 20v280H0z"/>
   <g class="sway">
     <rect class="tk" x="1160" y="470" width="44" height="200" rx="14"/>
     <path class="tk" d="M1182 560l-60-60 14-10 56 52zM1186 540l70-70 12 12-74 70z"/>
     <circle class="tr" cx="1180" cy="380" r="190"/><circle class="tr" cx="1020" cy="450" r="120"/><circle class="tr" cx="1340" cy="440" r="130"/>
-    <circle class="tr2" cx="1120" cy="320" r="110"/><circle class="tr2" cx="1270" cy="330" r="95"/><circle class="tr2" cx="1050" cy="420" r="60"/><circle class="tr2" cx="1330" cy="410" r="70"/>
+    <circle class="tr2" cx="1120" cy="320" r="110" opacity=".85"/><circle class="tr2" cx="1270" cy="330" r="95" opacity=".85"/><circle class="tr2" cx="1050" cy="420" r="60" opacity=".85"/><circle class="tr2" cx="1330" cy="410" r="70" opacity=".85"/>
+    <g class="ffly" filter="url(#bloom)"><circle cx="1060" cy="360" r="4"/><circle cx="1140" cy="250" r="3"/><circle cx="1250" cy="300" r="4.5"/><circle cx="1320" cy="420" r="3"/><circle cx="1190" cy="450" r="3.5"/><circle cx="1010" cy="470" r="3"/><circle cx="1370" cy="350" r="2.5"/><circle cx="1100" cy="410" r="2.5"/></g>
   </g>
+  <ellipse class="cl mist mist2" cx="700" cy="705" rx="1000" ry="40" opacity=".5" filter="url(#soft)"/>
   <path class="h3" d="M0 720c260-40 520-30 800 0s560-20 800-10v190H0z"/>
   <path class="fd" d="M0 790c400-30 900-30 1600-10v120H0z"/>
   <g class="fd2"><path d="M0 820c400-20 900-20 1600 0v8C900 808 400 808 0 828z"/><path d="M0 850c400-18 900-18 1600 0v8C900 840 400 840 0 858z"/><path d="M0 880c400-15 900-15 1600 0v8C900 872 400 872 0 888z"/></g>
@@ -185,14 +203,14 @@ table{border-collapse:collapse;width:100%}.scroll{overflow-x:auto}
 .rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.9fr);gap:18px;margin-top:6px}
 @media(max-width:960px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 .animals,.swatches{display:flex;flex-wrap:wrap;gap:8px}
-.animals button{font-size:24px;padding:0;width:48px;height:48px}.animals button.sel{background:var(--matcha);box-shadow:0 0 0 3px var(--peach)}
+.animals button{padding:0;width:52px;height:52px;overflow:hidden;display:grid;place-items:center}.animals button.sel{background:var(--matcha);box-shadow:0 0 0 3px var(--peach)}
 .swatches button{width:38px;height:38px;min-height:38px;padding:0}.swatches button.sel{box-shadow:0 0 0 3px var(--ink)}
 #rfeed{list-style:none;margin:0 0 10px;padding:0;height:210px;overflow-y:auto;font-size:15px}
 #rfeed li{padding:4px 0}#rfeed .sys{color:var(--soft);font-size:13px}
 #rchat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .reacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.reacts button{font-size:20px;padding:0 12px}
 #rpeople{list-style:none;margin:0;padding:0}#rpeople li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
-#rpeople .em{font-size:26px}#rpeople small{display:block;color:var(--soft)}
+#rpeople .em{display:flex;flex:none}#rpeople small{display:block;color:var(--soft)}
 body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio .tracks,body.inroom #radio label.a{display:none}body.inroom #radio .row{margin-top:8px}
 </style>
 <section class="view" id="v-room"><div class="wrap">
@@ -268,7 +286,7 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
  <div class="rgrid">
   <div class="panel"><h2 style="margin-top:0">Your character</h2>
    <label class="f" for="rn">Name</label><input id="rn" maxlength="24">
-   <label class="f">Animal</label><div class="animals" id="ranimals"></div>
+   <label class="f">Character</label><div class="animals" id="ranimals"></div>
    <label class="f">Sweater colour</label><div class="swatches" id="rcolors"></div>
    <label class="f" for="rst">Status</label><select id="rst"><option value="focus">📚 Studying</option><option value="read">📖 Reading</option><option value="break">☕ On a break</option><option value="idle">🌿 Chilling</option></select>
    <p class="muted">Your status switches by itself while the focus timer runs.</p></div>
@@ -320,7 +338,7 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
 #pbtn{all:unset;cursor:pointer;display:block;width:130px;border-radius:50%}
 #pbtn:focus-visible{outline:3px solid var(--peach)}
 #panda{width:130px;height:130px;display:block;overflow:visible}
-#panda .w{fill:#fff}#panda .b{fill:#222}#panda .bl{fill:#f7a8a8;opacity:.8}
+#panda .sk{fill:#ffe9de}#panda .hb{fill:#6c5596}#panda .hf{fill:#8b73bb}#panda .sw{fill:#a9d2b0}#panda .bl{fill:#f7a8b8;opacity:.75}#panda{filter:drop-shadow(0 0 10px light-dark(rgba(255,255,255,.9),rgba(170,160,255,.5)))}
 #bubble{position:absolute;bottom:128px;right:0;width:210px;background:var(--panel);color:var(--ink);border-radius:18px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(40,60,30,.2);opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none;text-align:left}
 #bubble.show{opacity:1;transform:none}
 #bubble::after{content:"";position:absolute;bottom:-8px;right:50px;border:8px solid transparent;border-top-color:var(--panel);border-bottom:0}
@@ -338,24 +356,24 @@ body.inroom #buddy{display:none}body.inroom #radio{width:auto}body.inroom #radio
 </style>
 <div id="buddy">
   <div id="bubble" role="status" aria-live="polite"></div>
-  <button id="pbtn" aria-label="Pat the panda">
+  <button id="pbtn" aria-label="Say hi to Sora">
   <svg id="panda" viewBox="0 0 120 120">
-    <g class="bodyg">
-      <ellipse cx="60" cy="96" rx="34" ry="24" class="w"/>
-      <ellipse cx="36" cy="113" rx="11" ry="7" class="b"/><ellipse cx="84" cy="113" rx="11" ry="7" class="b"/>
-      <circle cx="30" cy="22" r="11" class="b"/><circle cx="90" cy="22" r="11" class="b"/>
-      <ellipse cx="60" cy="50" rx="38" ry="33" class="w"/>
-      <ellipse cx="45" cy="50" rx="10" ry="12" class="b" transform="rotate(-20 45 50)"/>
-      <ellipse cx="75" cy="50" rx="10" ry="12" class="b" transform="rotate(20 75 50)"/>
-      <g class="lid"><circle cx="46" cy="49" r="5" class="w"/><circle cx="74" cy="49" r="5" class="w"/>
-        <g id="pupils"><circle cx="46" cy="49" r="3" fill="#222"/><circle cx="74" cy="49" r="3" fill="#222"/><circle cx="47" cy="47.5" r="1" class="w"/><circle cx="75" cy="47.5" r="1" class="w"/></g></g>
-      <g class="closed" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M41 50q5 4 10 0"/><path d="M69 50q5 4 10 0"/></g>
-      <ellipse cx="34" cy="62" rx="6" ry="3.5" class="bl"/><ellipse cx="86" cy="62" rx="6" ry="3.5" class="bl"/>
-      <ellipse cx="60" cy="60" rx="4.5" ry="3" fill="#222"/>
-      <path d="M54 65q3 4 6 0q3 4 6 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <g id="book"><path d="M34 86l26 6 26-6v20l-26 6-26-6z" fill="#6f9b45"/><path d="M60 92v20" stroke="#4f7a2c" stroke-width="2"/><path d="M38 89l20 5M38 94l20 5M82 89l-20 5M82 94l-20 5" stroke="#e6f0d3" stroke-width="1.5"/></g>
-      <ellipse cx="30" cy="88" rx="10" ry="13" class="b" transform="rotate(30 30 88)"/><ellipse cx="90" cy="88" rx="10" ry="13" class="b" transform="rotate(-30 90 88)"/>
-    </g>
+    <g class="bodyg"><g transform="translate(60 118) scale(1.06)">
+      <path class="hb" d="M-30-78C-34-112 34-112 30-78L33-26Q26-18 18-24L16-40H-16L-18-24Q-26-18-33-26Z"/>
+      <path class="sw" d="M-32 0Q-33-44 0-46Q33-44 32 0Z"/><path d="M-9-45L0-35L9-45Z" fill="#fff"/><path d="M-6-40l6 4 6-4-1.5 7-4.5-3-4.5 3z" fill="#f2a5b8"/>
+      <rect class="sk" x="-6" y="-50" width="12" height="7"/>
+      <path class="sk" d="M-25-80Q-26-52 0-43Q26-52 25-80Q25-101 0-101Q-25-101-25-80Z"/>
+      <ellipse cx="-15.5" cy="-58.5" rx="5" ry="2.8" class="bl"/><ellipse cx="15.5" cy="-58.5" rx="5" ry="2.8" class="bl"/>
+      <g class="lid"><ellipse cx="-10.5" cy="-67" rx="5.4" ry="6.6" fill="#fff"/><ellipse cx="10.5" cy="-67" rx="5.4" ry="6.6" fill="#fff"/><g id="pupils"><ellipse cx="-10.5" cy="-66.5" rx="4.3" ry="5.7" fill="#7a5fb0"/><ellipse cx="-10.5" cy="-66" rx="2.1" ry="3" fill="#3b2a5c"/><circle cx="-12.1" cy="-69" r="1.7" fill="#fff"/><circle cx="-9.0" cy="-63.4" r=".8" fill="#fff"/><ellipse cx="10.5" cy="-66.5" rx="4.3" ry="5.7" fill="#7a5fb0"/><ellipse cx="10.5" cy="-66" rx="2.1" ry="3" fill="#3b2a5c"/><circle cx="8.9" cy="-69" r="1.7" fill="#fff"/><circle cx="12.0" cy="-63.4" r=".8" fill="#fff"/></g><path d="M-16.9 -69Q-10.5 -77 -4.1 -69" stroke="#3a2b3f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M4.1 -69Q10.5 -77 16.9 -69" stroke="#3a2b3f" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+      <g class="closed" stroke="#3a2b3f" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M-15.5 -66q5 4 10 0"/><path d="M5.5 -66q5 4 10 0"/></g>
+      <path d="M-2.6-53q2.6 2.2 5.2 0" stroke="#c0637a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path class="hf" d="M-27-76Q-30-106 0-106Q30-106 27-76Q23-84 17-83Q15-92 8-85Q1-95-5-84Q-12-91-16-82Q-22-86-27-76Z"/>
+      <path class="hf" d="M-27-80Q-30-56-22-46Q-24-62-21-78Z"/><path class="hf" d="M27-80Q30-56 22-46Q24-62 21-78Z"/>
+      <path d="M-15-99Q-4-104 9-100" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M17-97l1.6 3.4 3.7.4-2.8 2.5.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.8-2.5 3.7-.4z" fill="#ffd98a" stroke="#fff" stroke-width=".6"/>
+      <g id="book"><path d="M-26-26l26 5 26-5v20l-26 5-26-5z" fill="#b9a6e6"/><path d="M0-21v20" stroke="#8a74c4" stroke-width="2"/><path d="M-22-23l18 4M-22-18l18 4M22-23l-18 4M22-18l-18 4" stroke="#f3eefe" stroke-width="1.5"/></g>
+      <ellipse class="sk" cx="-21" cy="-10" rx="5.5" ry="5"/><ellipse class="sk" cx="21" cy="-10" rx="5.5" ry="5"/>
+    </g></g>
     <g id="zzz"><text x="92" y="20">z</text><text x="100" y="10">Z</text></g>
     <g id="hearts"><path d="M14 30c-4-4 2-9 5-5 3-4 9 1 5 5l-5 5z"/><path d="M98 30c-4-4 2-9 5-5 3-4 9 1 5 5l-5 5z"/></g>
   </svg></button>
@@ -371,18 +389,18 @@ const today=()=>dk(new Date());
 const daysBack=n=>{const a=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);a.push(d)}return a};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 $('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-$('leafs').innerHTML=Array.from({length:7},(_, i)=>`<i style="left:${10+i*13}%;animation-duration:${14+i*3}s;animation-delay:${-i*4}s"></i>`).join('');
+$('leafs').innerHTML=Array.from({length:22},(_,i)=>i%4===3?`<i class="p" style="left:${(i*37)%100}%;animation-duration:${16+i%5*3}s;animation-delay:${-i*2.3}s"></i>`:`<i style="left:${(i*53)%100}%;animation-duration:${18+i%6*4}s,${2+i%3}s;animation-delay:${-i*3.1}s,${-i*.4}s"></i>`).join('');
 
 /* ---------- panda buddy ---------- */
 const buddy=$('buddy'),bub=$('bubble');let bt=null,mood='';
 function say(t,ms=3500){bub.textContent=t;bub.classList.add('show');clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('show'),ms)}
 function setMood(m){mood=m;buddy.classList.remove('focus','sleep');if(m)buddy.classList.add(m)}
 function cheer(t){buddy.classList.remove('happy');void buddy.offsetWidth;buddy.classList.add('happy');setTimeout(()=>buddy.classList.remove('happy'),1600);if(t)say(t)}
-const PATS=["Hehe, that tickles!","You're doing great today 🌿","One page at a time.","Sip some water, okay?","I believe in you!","Bamboo break later? 🎋","Small steps grow big forests.","Let's focus together!"];
+const PATS=["Hehe, that tickles!","You're doing great today 🌿","One page at a time.","Sip some water, okay?","I believe in you!","Tea break later? 🍵","Small steps grow big forests.","Let's focus together!"];
 $('pbtn').onclick=()=>cheer(mood==='sleep'?"Mm… five more minutes… okay I'm awake!":mood==='focus'?"Shh, we're studying… but hi! 👋":PATS[Math.floor(Math.random()*PATS.length)]);
 addEventListener('pointermove',e=>{if(mood)return;const r=$('panda').getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.4),d=Math.hypot(dx,dy)||1;
   $('pupils').style.transform=`translate(${(dx/d*1.8).toFixed(2)}px,${(dy/d*1.8).toFixed(2)}px)`});
-setTimeout(()=>say("Hi! I'm Bao. Tap me anytime 🐼"),900);
+setTimeout(()=>say("Hi! I'm Sora. Tap me anytime ✨"),900);
 
 /* ---------- storage: private db when signed in, this browser otherwise ---------- */
 let items={},col=null;
@@ -594,42 +612,41 @@ function renderBooks(){const bs=list('book'),yr=String(new Date().getFullYear())
   $('bempty').style.display=shown.length?'none':''}
 
 /* ---------- online study room ---------- */
-const ANIM={panda:{h:'#fbfbf7',e:'#222',em:'🐼'},cat:{h:'#f2b366',e:'#d98b3a',em:'🐱'},bunny:{h:'#f6efe6',e:'#f2b8c2',em:'🐰'},fox:{h:'#ec8b45',e:'#5a3a2a',em:'🦊'},bear:{h:'#a7744b',e:'#7b5131',em:'🐻'},frog:{h:'#8cc66a',e:'#6aa04a',em:'🐸'}};
+const ANIM={long:{h:'#6c5596',i:'#7a5fb0',l:'Long hair',em:'✨'},bob:{h:'#e3a2bd',i:'#c0607e',l:'Bob',em:'✨'},bun:{h:'#eacb8e',i:'#b07a3a',l:'Bun',em:'✨'},twin:{h:'#97b6e6',i:'#4a7ac0',l:'Twin tails',em:'✨'},short:{h:'#4b3a36',i:'#5a8a5a',l:'Short hair',em:'✨'},pony:{h:'#c5adea',i:'#8a6ac8',l:'Ponytail',em:'✨'}};
+const face=(a,c)=>`<svg viewBox="-40 -120 80 80" width="44" height="44" aria-hidden="true">${animal(a,c,'idle')}</svg>`;
 const COLS=['#6f9b45','#e9a23b','#e07a8a','#5b8fd1','#9b7ad1','#4a4a4a'];
 const STS={focus:'📚 Studying',read:'📖 Reading',break:'☕ On a break',idle:'🌿 Chilling'};
 const RX=['👋','❤️','🔥','☕','👏','🌱'];
 const ROWS=[{y:392,s:.78,cx:[270,730]},{y:532,s:1,cx:[255,745]}],OFF=[-150,-50,50,150],SEATS=[];
 ROWS.forEach((r,ri)=>r.cx.forEach(c=>OFF.forEach(o=>SEATS.push({x:c+o*r.s,y:r.y,s:r.s,row:ri}))));
 const ROOM={api:null,conn:false,peers:[],sm:{},sr:{},known:new Set(),bub:{},feed:[],myMsg:null,lastK:'',t0:Date.now()};
-let prof={n:'',a:'panda',c:COLS[0],place:'library',seat:-1,st:'focus'};
+let prof={n:'',a:'long',c:COLS[0],place:'library',seat:-1,st:'focus'};
 try{prof={...prof,...JSON.parse(localStorage.getItem('fhr-prof')||'{}')}}catch(e){}
-if(!ANIM[prof.a])prof.a='panda';
-if(!prof.n){const A=['Sleepy','Cozy','Busy','Happy','Quiet','Brave','Sunny'];prof.n=A[Math.floor(Math.random()*A.length)]+' '+prof.a[0].toUpperCase()+prof.a.slice(1)}
+if(!ANIM[prof.a])prof.a='long';
+if(!prof.n){const A=['Sleepy','Cozy','Busy','Happy','Quiet','Brave','Sunny'];prof.n=A[Math.floor(Math.random()*A.length)]+' '+['Star','Moon','Cloud','Petal','Dream','Sky'][Math.floor(Math.random()*6)]}
 if(prof.seat<0)prof.seat=Math.floor(Math.random()*SEATS.length);
 const saveProf=()=>{try{localStorage.setItem('fhr-prof',JSON.stringify(prof))}catch(e){}};saveProf();
-const clean=p=>({n:String(p.n||'Someone').slice(0,24),a:ANIM[p.a]?p.a:'panda',c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:COLS[0],pl:p.pl==='cafe'?'cafe':'library',
+const clean=p=>({n:String(p.n||'Someone').slice(0,24),a:ANIM[p.a]?p.a:'long',c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:COLS[0],pl:p.pl==='cafe'?'cafe':'library',
   seat:Number.isInteger(p.seat)&&p.seat>=0&&p.seat<SEATS.length?p.seat:-1,st:STS[p.st]?p.st:'idle',task:String(p.task||'').slice(0,60),end:+p.end||0,fm:Math.max(0,Math.min(1440,Math.round(+p.fm||0))),since:+p.since||0,
   msg:p.msg&&typeof p.msg.t==='string'?{t:p.msg.t.slice(0,140),at:+p.msg.at||0}:null,react:p.react&&RX.includes(p.react.e)?{e:p.react.e,at:+p.react.at||0}:null});
 function myState(){const auto=tick?(mode==='focus'?'focus':'break'):null;
   return {n:(prof.n||'Someone').slice(0,24),a:prof.a,c:prof.c,pl:prof.place,seat:prof.seat,st:auto||prof.st,task:$('task').value.trim().slice(0,60),end:tick?end:0,fm:list('session').filter(x=>x.date===today()).reduce((a,x)=>a+x.mins,0),since:ROOM.t0}}
 function statText(c){let s=STS[c.st];if(c.end>Date.now()&&(c.st==='focus'||c.st==='break'))s+=' · '+Math.ceil((c.end-Date.now())/60000)+'m left';return s}
-function animal(a,col,st){const A=ANIM[a],h=A.h;let s=`<path d="M-34 0Q-34-46 0-46Q34-46 34 0Z" fill="${col}"/><path d="M-12-44Q0-36 12-44" stroke="rgba(255,255,255,.5)" stroke-width="3" fill="none"/>`;
-  if(a==='panda')s+=`<circle cx="-22" cy="-94" r="10" fill="#222"/><circle cx="22" cy="-94" r="10" fill="#222"/>`;
-  if(a==='bear')s+=`<circle cx="-22" cy="-94" r="10" fill="${h}"/><circle cx="22" cy="-94" r="10" fill="${h}"/><circle cx="-22" cy="-94" r="5" fill="${A.e}"/><circle cx="22" cy="-94" r="5" fill="${A.e}"/>`;
-  if(a==='cat'||a==='fox'){const tip=a==='fox'?'#5a3a2a':'#f6c9a0';s+=`<path d="M-29-82L-24-114L-5-97Z" fill="${h}"/><path d="M29-82L24-114L5-97Z" fill="${h}"/><path d="M-24-92L-22-107L-12-98Z" fill="${tip}"/><path d="M24-92L22-107L12-98Z" fill="${tip}"/>`}
-  if(a==='bunny')s+=`<ellipse cx="-12" cy="-112" rx="8" ry="24" fill="${h}"/><ellipse cx="12" cy="-112" rx="8" ry="24" fill="${h}"/><ellipse cx="-12" cy="-110" rx="4" ry="17" fill="#f2b8c2"/><ellipse cx="12" cy="-110" rx="4" ry="17" fill="#f2b8c2"/>`;
-  s+=`<circle cy="-70" r="30" fill="${h}" stroke="rgba(0,0,0,.08)"/>`;
-  if(a==='panda')s+=`<ellipse cx="-11" cy="-70" rx="7" ry="9" fill="#222" transform="rotate(-20 -11 -70)"/><ellipse cx="11" cy="-70" rx="7" ry="9" fill="#222" transform="rotate(20 11 -70)"/>`;
-  if(a==='fox')s+=`<ellipse cy="-57" rx="19" ry="13" fill="#fff6ec"/>`;
-  if(a==='bear')s+=`<ellipse cy="-59" rx="13" ry="10" fill="#e2c29c"/>`;
-  if(a==='cat')s+=`<path d="M-6-99v8M0-100v9M6-99v8" stroke="${A.e}" stroke-width="3" stroke-linecap="round"/>`;
-  const fy=a==='frog'?-94:-71,dy=(st==='focus'||st==='read')?2:0,ink=a==='panda'?'#fff':'#2a2a2a';
-  if(a==='frog')s+=`<circle cx="-14" cy="-94" r="11" fill="${h}"/><circle cx="14" cy="-94" r="11" fill="${h}"/>`;
-  if(st==='break')s+=`<path d="M-15 ${fy}q4 4 8 0M7 ${fy}q4 4 8 0" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="26" y="-100" font-size="16" font-weight="800" fill="#6f9b45">z</text>`;
-  else s+=`<circle cx="-11" cy="${fy+dy}" r="3.6" fill="${a==='panda'?'#fff':'#2a2a2a'}"/><circle cx="11" cy="${fy+dy}" r="3.6" fill="${a==='panda'?'#fff':'#2a2a2a'}"/>${a==='panda'?`<circle cx="-11" cy="${fy+dy}" r="2" fill="#222"/><circle cx="11" cy="${fy+dy}" r="2" fill="#222"/>`:''}`;
-  s+=a==='frog'?`<path d="M-12-62q12 8 24 0" stroke="#2a2a2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<ellipse cy="-61" rx="4" ry="3" fill="#3a2a2a"/><path d="M-5-56q2.5 3 5 0q2.5 3 5 0" stroke="#3a2a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
-  return s+`<ellipse cx="-20" cy="-58" rx="5" ry="3" fill="#f6a5a5" opacity=".7"/><ellipse cx="20" cy="-58" rx="5" ry="3" fill="#f6a5a5" opacity=".7"/>`}
-function prop(c){const paw=c.a==='panda'?'#222':ANIM[c.a].h;let s='';
+function animal(a,col,st){const A=ANIM[a]||ANIM.long,h=A.h,sk='#ffe9de',ink='#3a2b3f',dy=(st==='focus'||st==='read')?2:0;let s='';
+  if(a==='long')s+=`<path d="M-30-78C-34-112 34-112 30-78L33-26Q26-18 18-24L16-40H-16L-18-24Q-26-18-33-26Z" fill="${h}"/>`;
+  if(a==='bob')s+=`<path d="M-31-76C-34-112 34-112 31-76L31-50Q24-44 16-48H-16Q-24-44-31-50Z" fill="${h}"/>`;
+  if(a==='twin')s+=`<path d="M-26-88Q-50-82-43-40Q-39-22-30-30Q-38-58-24-76Z" fill="${h}"/><path d="M26-88Q50-82 43-40Q39-22 30-30Q38-58 24-76Z" fill="${h}"/>`;
+  if(a==='pony')s+=`<path d="M20-98Q46-98 41-60Q39-36 30-32Q34-62 16-88Z" fill="${h}"/>`;
+  if(a==='bun')s+=`<circle cy="-106" r="12" fill="${h}"/>`;
+  s+=`<path d="M-32 0Q-33-44 0-46Q33-44 32 0Z" fill="${col}"/><path d="M-9-45L0-35L9-45Z" fill="#fff"/><rect x="-6" y="-50" width="12" height="7" fill="${sk}"/>`;
+  s+=`<path d="M-25-80Q-26-52 0-43Q26-52 25-80Q25-101 0-101Q-25-101-25-80Z" fill="${sk}"/><ellipse cx="-15.5" cy="-58.5" rx="5" ry="2.8" fill="#f7a8b8" opacity=".75"/><ellipse cx="15.5" cy="-58.5" rx="5" ry="2.8" fill="#f7a8b8" opacity=".75"/>`;
+  if(st==='break')s+=`<path d="M-15.5 -66q5 4 10 0M5.5 -66q5 4 10 0" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="28" y="-102" font-size="16" font-weight="800" fill="#8a74c4">z</text>`;
+  else [-10.5,10.5].forEach(x=>{const y=-67+dy;s+=`<ellipse cx="${x}" cy="${y}" rx="5.4" ry="6.6" fill="#fff"/><ellipse cx="${x}" cy="${y+.5}" rx="4.3" ry="5.7" fill="${A.i}"/><ellipse cx="${x}" cy="${y+1}" rx="2.1" ry="3" fill="#2d2040"/><circle cx="${x-1.6}" cy="${y-2}" r="1.7" fill="#fff"/><circle cx="${x+1.5}" cy="${y+3.6}" r=".8" fill="#fff"/><path d="M${x-6.4} ${y-2}Q${x} ${y-10} ${x+6.4} ${y-2}" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`});
+  s+=`<path d="M-2.6-53q2.6 2.2 5.2 0" stroke="#c0637a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  s+=a==='short'?`<path d="M-27-74Q-31-108 0-107Q31-108 27-74Q24-84 18-86Q14-80 10-88Q4-82-2-90Q-8-82-14-88Q-18-80-22-86Z" fill="${h}"/>`
+    :`<path d="M-27-76Q-30-106 0-106Q30-106 27-76Q23-84 17-83Q15-92 8-85Q1-95-5-84Q-12-91-16-82Q-22-86-27-76Z" fill="${h}"/><path d="M-27-80Q-30-56-22-46Q-24-62-21-78ZM27-80Q30-56 22-46Q24-62 21-78Z" fill="${h}"/>`;
+  return s+`<path d="M-15-99Q-4-104 9-100" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}
+function prop(c){const paw='#ffe9de';let s='';
   if(c.st==='focus')s=`<rect x="-20" y="-30" width="40" height="28" rx="3" fill="#cfd5d8"/><path d="M-4-17q4-7 8 0q-4 5-8 0z" fill="#8cbf6a"/>`;
   else if(c.st==='read')s=`<path d="M-24-3L0 1L24-3L24-17L0-13L-24-17Z" fill="#fffdf6" stroke="#c9b28a" stroke-width="1.5"/><path d="M0 1V-13" stroke="#c9b28a" stroke-width="1.5"/>`;
   else s=`<rect x="14" y="-18" width="14" height="16" rx="3" fill="#fff" stroke="#c9b28a" stroke-width="1.5"/><path d="M28-14q6 3 0 8" stroke="#c9b28a" stroke-width="2" fill="none"/>${c.st==='break'?'<path d="M19-24q-3-5 0-9M24-24q-3-5 0-9" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>':''}`;
@@ -665,7 +682,7 @@ function renderRoom(){const pl=prof.place;$('g-lib').style.display=pl==='library
   const st=!ROOM.api?'Solo mode: the online room isn\'t connected in this version yet.':!ROOM.conn?'Connecting to the room…':`${here.length} ${here.length===1?'person':'people'} in the ${pl==='cafe'?'café':'library'} · ${all.length} online`;
   $('rstat').textContent=st;
   const ago=t=>{const m=t?Math.max(0,Math.floor((now-t)/60000)):0;return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};$('rIn').textContent=ago(ROOM.t0);
-  const MED=['🥇','🥈','🥉'];$('rpeople').innerHTML=[...all].sort((a,b)=>b.c.fm-a.c.fm).map((p,i)=>`<li><span class="em">${ANIM[p.c.a].em}</span><span><b>${p.c.fm&&i<3?MED[i]+' ':''}${esc(p.c.n)}${p.me?' (you)':''}</b><small>${esc(statText(p.c))}${p.c.task?' · '+esc(p.c.task):''} · ${p.c.pl==='cafe'?'Café':'Library'} · here ${ago(p.c.since)}${p.guest?' · guest':''}</small></span><span class="fm">${p.c.fm} min</span></li>`).join('')}
+  const MED=['🥇','🥈','🥉'];$('rpeople').innerHTML=[...all].sort((a,b)=>b.c.fm-a.c.fm).map((p,i)=>`<li><span class="em">${face(p.c.a,p.c.c)}</span><span><b>${p.c.fm&&i<3?MED[i]+' ':''}${esc(p.c.n)}${p.me?' (you)':''}</b><small>${esc(statText(p.c))}${p.c.task?' · '+esc(p.c.task):''} · ${p.c.pl==='cafe'?'Café':'Library'} · here ${ago(p.c.since)}${p.guest?' · guest':''}</small></span><span class="fm">${p.c.fm} min</span></li>`).join('')}
 function feedAdd(n,t,cls){ROOM.feed.push({n,t,cls});if(ROOM.feed.length>80)ROOM.feed.shift();
   const f=$('rfeed');f.innerHTML=ROOM.feed.map(x=>x.cls==='sys'?`<li class="sys">${esc(x.t)}</li>`:`<li><b>${esc(x.n)}:</b> ${esc(x.t)}</li>`).join('');f.scrollTop=f.scrollHeight}
 function fx(id,e){const {here}=roomPeople(),p=here.find(q=>q.id===id);if(!p)return;const S=SEATS[p.seat],t=document.createElementNS('http://www.w3.org/2000/svg','text');
@@ -678,7 +695,7 @@ function observe(ch){const now=Date.now();
   ch.left.forEach(p=>{if(p.kind==='viewer'&&!(p.isMe&&p.sameTab)&&p.presence?.a&&ROOM.known.has(p.peer)){ROOM.known.delete(p.peer);feedAdd('',`${clean(p.presence).n} left`,'sys')}})}
 syncRoom=(force)=>{const s=myState(),k=JSON.stringify(s);if(k===ROOM.lastK&&!force)return;ROOM.lastK=k;ROOM.api?.presence(s).catch(()=>{});renderRoom()};
 function drawControls(){$('rn').value=prof.n;$('rst').value=prof.st;
-  $('ranimals').innerHTML=Object.entries(ANIM).map(([k,v])=>`<button data-a="${k}" class="${prof.a===k?'sel':''}" aria-label="${k}" aria-pressed="${prof.a===k}">${v.em}</button>`).join('');
+  $('ranimals').innerHTML=Object.entries(ANIM).map(([k,v])=>`<button data-a="${k}" class="${prof.a===k?'sel':''}" aria-label="${v.l}" aria-pressed="${prof.a===k}">${face(k,prof.c)}</button>`).join('');
   $('rcolors').innerHTML=COLS.map(c=>`<button data-c="${c}" class="${prof.c===c?'sel':''}" style="background:${c}" aria-label="Sweater colour ${c}"></button>`).join('');
   $('rreact').innerHTML=RX.map(e=>`<button data-e="${e}" aria-label="React ${e}">${e}</button>`).join('')}
 $('ranimals').onclick=e=>{const b=e.target.closest('button');if(!b)return;prof.a=b.dataset.a;saveProf();drawControls();syncRoom()};
